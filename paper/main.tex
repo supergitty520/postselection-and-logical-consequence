@@ -6,8 +6,8 @@
 \definecolor{teal}{HTML}{086D72}
 \definecolor{muted}{HTML}{516675}
 \hypersetup{linkcolor=teal,citecolor=teal,urlcolor=teal,
-  pdftitle={Binary compatibility and the four-path exception in postselected quantum measurements},
-  pdfsubject={Quantum measurement and postselection}}
+  pdftitle={Effective implication in postselected measurements: The four-path exception and the geometry of possible records},
+  pdfsubject={Quantum measurement, conditional inference and the limits of a conjecture about logic}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -29,8 +29,8 @@
 \displaywidowpenalty=9000
 \allowdisplaybreaks[1]
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{muted}\textsc{Binary compatibility in postselected measurements}}
-\fancyhead[R]{\small\color{teal}\textsc{Preprint}}
+\fancyhead[L]{\small\color{muted}\textsc{Effective implication in postselected measurements}}
+\fancyhead[R]{\small\color{teal}\textsc{Version 2.0}}
 \fancyfoot[C]{\small\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \raggedbottom
@@ -40,33 +40,39 @@
 \vspace{4pt}\hrule height 0.5pt
 \vspace{15pt}
 \noindent{\color{ink}\fontsize{17.3}{21.5}\selectfont\bfseries
-Binary compatibility and the four-path exception\\[2pt]
-in postselected quantum measurements\par}
+Effective implication in postselected measurements\par}
+\vspace{4pt}
+\noindent{\color{muted}\large The four-path exception and the geometry of possible records\par}
 \vspace{9pt}
 \input{author}
 \vspace{10pt}
 \noindent\textbf{Abstract.}
-An intermediate projective measurement may resolve all paths or report only
-the block containing a path. We compare the resulting label distributions
-after a fixed final filter, normalizing separately for each measurement.
-For at least three paths of positive fine weight and a positive success
-probability without intervention, agreement of every binary experiment
-with the fine distribution forces agreement for every partition, with
-exactly one possible exception in the number of paths. On four paths we
-classify the exceptions and prove a sharp total variation bound of $1/6$,
-attained with pure pre- and postselection. For one-dimensional paths and
-a uniform final filter, we characterize a restricted classical simulation
-by inequalities on all subsets of paths. Under full binary agreement on
-four paths, these inequalities reduce to the triangle inequalities for
-three success rates. We give a counterexample to dropping the pairing
-tests and a finite-sample procedure using joint frequencies.
+When can a change in the conditions of an experiment invalidate an
+inference? We study an operational relation on events. Some allowed
+preparation must give the premise positive probability and none may
+give a counterexample positive probability. On all subsets of a finite
+record alphabet this relation is equivalent in information to the
+union of the supports. In a quantum experiment it has a subspace criterion.
+Postselection separates changes in probability from changes in
+implication. Under fixed L\"uders updates, positive path weights and
+nonzero unmeasured success, agreement on every binary split preserves
+all implications among successful block labels. Yet one partition can
+differ from its pooled reference by $1/6$ in total variation. Only four
+paths permit a nonzero discrepancy. We also characterize a restricted
+classical simulation and bound counterexample probabilities at equally
+spaced delays. These results use fixed logic throughout. The author's
+broader conjecture that logic may emerge under physical conditions,
+including the structure of spacetime itself, remains open.
 \par\smallskip
-\noindent{\small\textit{Keywords.} Postselection, interference, projective measurements,
-classical simulation, formal verification.}
+\noindent{\small\textit{Keywords.} Postselection, support, operational implication,
+quantum measurement, classical simulation.}
 \input{introduction}
 \input{classification}
 \input{operations}
+\input{sequences}
 \input{inference}
+\input{support}
+\input{scale}
 \clearpage
 \input{verification}
 \clearpage

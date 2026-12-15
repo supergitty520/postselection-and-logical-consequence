@@ -1,0 +1,117 @@
+\subsection{Which kernel identities are needed?}\label{sec:sequences}
+
+For a singleton $i$ write $K_i=K_{\{i\}}$ and let $\Pi_i$ multiply
+functions on hidden states by the indicator of path $i$.
+We now allow the kernels to violate the three-block identity in
+\eqref{eq:kernel-identities}. We even drop the binary identities for
+two-pair splits. The operation set, shared kernels, path reports
+and agreement with the joint probabilities of all finite sequences
+are unchanged.
+
+\begin{theorem}[Singleton kernel identities suffice]\label{thm:seq}
+Under the four singleton tests of Theorem~\ref{thm:singleton-rates},
+impose the binary kernel identity only for singletons. Simulation
+exists exactly when $4M\leq1$ and $2M\leq1-p_{\max}$.
+\end{theorem}
+\begin{proof}
+Sufficiency follows from the construction with both identities.
+For necessity, multiply the singleton identity on the left by $\Pi_i$.
+The complementary branch has zero row mass on path $i$, so that
+$2K_i=\Pi_i(I+U_i)$, where $U_i$ is the hidden sign kernel.
+For every nonnegative function $f$ this implies
+$f=\sum_i\Pi_i f\leq 2\sum_i K_i f$.
+
+Let $C$ be one of $12,13,14$, with corresponding coefficient
+$c_C\in\{u,v,w\}$. Write $U_C$ for its sign kernel.
+For $S=\Omega$ or $\Omega\setminus\{\ell\}$ take $f=U_C\xi$ and
+integrate under the unnormalized measure $\mu K_S$. The allowed
+sequences give
+\[
+ 0\leq\mu K_S U_C\xi
+ \leq 2\sum_i\mu K_S K_i U_C\xi=p(S)/2 .
+\]
+Indeed the joint weights in the sum vanish off $S$, and on $S$ the
+final sign changes only a phase after selection of $i$, giving $p_i/4$.
+These are equalities of the probabilities required by the prescribed
+sequences. We have not imposed any path conservation law on a sign kernel.
+
+In the quantum calculation the sign changes the contribution of
+every edge crossing $C$. The signed edge sum on $\Omega$ is $4c_C$.
+Each triple has one edge of type $C$ and one of each other type,
+giving signed sum $2c_C$ since $u+v+w=0$. Therefore
+\[
+ \mu K_S U_C\xi =
+ \begin{cases}
+ (1+4c_C)/4 & S=\Omega,\\
+ (1-p_\ell+2c_C)/4 & S=\Omega\setminus\{\ell\}.
+ \end{cases}
+\]
+Both sides of the preceding bound now give $4|c_C|\leq1$ and
+$2|c_C|\leq1-p_\ell$. Varying $C$ and $\ell$ proves the claim.
+\end{proof}
+
+\paragraph{Which probes are essential?}
+The sign gates on pairs need not be primitive. For a pair $C=\{i,j\}$
+use two singleton flips. Their quantum product implements the required
+sign, and $U_iU_j$ is stochastic in the model. The proof uses its
+positivity and the observed sequence probabilities, without identifying
+it with any separately implemented pair gate.
+
+The singleton agreement hypothesis is important to the reduction.
+Take the pure state $(1,e^{\mathrm{i}\pi/4},\mathrm{i},
+e^{3\mathrm{i}\pi/4})^{\mathsf T}/2$ with the uniform filter.
+The only nonzero coefficients are
+$c_{12}=c_{23}=c_{34}=-c_{14}=\sqrt2/4$. Their absolute sum is
+$\sqrt2>1$, violating \eqref{eq:capacity} in rescaled units. Yet any
+sign assignment to the vertices leaves an odd number of negative
+edges on the cycle. The signed sum has magnitude at most $\sqrt2/2$
+on the whole set and on each triple, below their masses $1$ and $3/4$.
+Thus even all sign choices in the preceding domination test miss this
+violation. This example concerns the power of that test alone.
+
+\paragraph{A model distinguished by composition.}
+Suppose only the joint success laws of individual projection branches and of
+pure sign sequences are required, along with their classical mixtures
+and pooling. Take the state in \eqref{eq:four-family} at $t=1$, so
+$M=1/2$. Let $G_{\pm}$ be the eight diagonal sign patterns modulo
+global sign. Write $g_B$ for the flip on $B$ and $e$ for the identity.
+Take states $(i,h)$ with $i$ initially uniform and $h=e$. A sign
+gate sends $h$ to $hg_B$ without changing $i$. Put
+\[
+ K_B=\tfrac12\Pi_B(I+U_B),\qquad
+ \xi(e)=\xi(g_i)=1/4,\quad
+ \xi(g_{12})=3/4,\quad
+ \xi(g_{13})=\xi(g_{14})=0 .
+\]
+Here $\Pi_B=\sum_{i\in B}\Pi_i$, and $\xi$ ignores $i$.
+Since $g_B=g_{B^c}$, every binary kernel identity holds.
+The eight responses equal the pure sign probabilities by
+\eqref{eq:four-weights} with the corresponding signs inserted.
+For any nonempty $B$ the model gives joint weight
+$|B|(\xi(e)+\xi(g_B))/8$. For sizes $1,3,4$ this gives $|B|/16$.
+A pair gives $1/4$ within a phase group and $1/16$ across groups,
+as required. The definite unchanged path gives every branch mass.
+
+Now select path 1 and apply the flip on $12$. The joint success law is
+\[
+ \mu K_1 U_{12}\xi=\mu U_{12} K_1\xi
+ =\tfrac18\bigl(\xi(g_{12})+\xi(g_2)\bigr)=\tfrac18.
+\]
+The quantum value in either order is $1/16$. Even two projection
+branches suffice, without any sign gate in the experiment. In this
+model $K_1K_{12}=K_{12}K_1=\Pi_1(I+U_1+U_{12}+U_2)/4$. Hence
+\[
+ \mu K_1K_{12}\xi=\mu K_{12}K_1\xi
+ =\frac{\xi(e)+\xi(g_1)+\xi(g_{12})+\xi(g_2)}{16}
+ =\frac{3}{32}.
+\]
+Quantum mechanically $P_1P_{12}=P_{12}P_1=P_1$, giving $1/16$.
+Both comparisons distinguish models at a fixed order. Reversing
+the order leaves both predictions unchanged. Theorem~\ref{thm:seq} also excludes every other
+simulation of the full family satisfying the stated assumptions,
+since $4M=2$. Relative to the reduced model of Theorem~\ref{thm:seq}, the example
+drops the requirement to fit joint success for nontrivial sequences
+containing a proper projection branch. It also violates the three-block
+identity of Section~\ref{sec:simulation}. For $1\mid2\mid34$, on path
+1 at $h=e$, the two sides of that identity acting on $\xi$ give
+$1/4+1/4+1/2=1$ and $2(1/4)+1/4=3/4$.

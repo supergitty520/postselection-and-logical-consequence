@@ -1,0 +1,132 @@
+\subsection{Resolution and elapsed time}\label{sec:delay}
+
+A change in timing resolution can be tested separately from a change in
+delay. At a fixed nominal time, suppose that only the distribution $\nu$
+of actual delays changes. Under this model the same conditional probability
+$f_x(t)$ gives the observed rate $\bar f_x(\nu)=\int f_x(t)\,d\nu(t)$.
+When $\nu_1\ll\nu_0$, a zero at $\nu_0$ forces a zero at $\nu_1$, by
+nonnegativity. More generally, if $d\nu_1/d\nu_0\le K$ then
+$\bar f_x(\nu_1)\le K\bar f_x(\nu_0)$. For nested uniform windows of
+widths $b_1\le b_0$ this gives $K=b_0/b_1$. Thus an implication on
+the wider window persists on the narrower window whenever its premise
+remains nonvacuous. The converse can fail if the counterevent occurs
+only outside the narrow window.
+
+For partially overlapping windows, define
+$b_K=\sup_C[\nu_1(C)-K\nu_0(C)]$ over measurable time sets, $K\ge0$.
+The sharp bound over all responses in $[0,1]$ is
+\[
+ \bar f_x(\nu_1)-K\bar f_x(\nu_0)\le b_K .
+\]
+Integrate the set bound over $C_u=\{t:f_x(t)>u\}$ for $0<u<1$.
+Indicator responses approach the supremum. This gives a way to test
+a specific explanation by timing uncertainty. The two timing laws must
+be calibrated independently and the same underlying response must apply.
+A change of the detector itself can invalidate the comparison.
+
+\paragraph{Does the change of feasibility change an implication?}
+In the dephasing control the answer can be computed exactly. Fix any
+one partition and record its block and the terminal bit. For every
+$0\le t\le1$ all atoms of this record have positive probability.
+Indeed, the amplitude sum in \eqref{eq:four-weights} is $a+b\omega$
+with $a,b$ nonnegative integers, not both zero. It cannot vanish.
+For a proper block of size $k$, $16w_t(B)\le k^2<4k$, so the joint
+failure probability $k/4-w_t(B)$ is also positive. The whole block
+has success probability $1/4$. Hence on this alphabet an implication
+with a nonempty premise holds exactly for set inclusion, on \emph{both}
+sides of the simulation threshold.
+
+More generally, for $t<1$ the state is positive definite. Any fixed
+sequence and event gives a positive effect $E$, and
+$\operatorname{Tr}(\rho_t E)=0$ forces $E=0$. At $t=1$ a larger
+experiment family can distinguish the endpoint. Apply the sign flip
+on $13$ and record the filter. Its success probability is
+$(1-t)/4$ since the pure-state amplitudes cancel. The implication
+from a trial to filter failure is exact at $\tau=0$ and fails at every
+$\tau>0$. This gives a change at a single delay under fixed rules,
+while the feasibility threshold occurs at a different delay.
+
+\paragraph{Elapsed time.}
+A delay scan instead changes the elapsed time. Observable time series
+have been used to bound the dimension of a system and its memory
+\cite{wolf2009}. Here a recurrence for the \emph{amplitude} gives a
+simple limit on a counterevent at the very next sample.
+
+\begin{proposition}[Equally spaced delays]\label{prop:delay}
+Consider fresh trials at delays $s+kh$ with $h>0$. Suppose that between
+fixed preparation and readout the only change is $k$ applications of
+the same unitary $U$ on a closed space of dimension $d\ge2$.
+Any memory must be included in this fixed space. Absorb the evolution up to $s$ in the state $\sigma$.
+For a fixed counterevent effect $0\le E\le I$, put
+$f_k=\operatorname{Tr}(EU^k\sigma U^{-k})$. Then
+\begin{equation}\label{eq:delay}
+ \sqrt{f_d}\le\sum_{k=0}^{d-1}\binom dk\sqrt{f_k},
+ \qquad f_d\le(2^d-1)^2\max_{0\le k<d} f_k .
+\end{equation}
+The second constant is optimal even for pure states and rank-one effects.
+\end{proposition}
+\begin{proof}
+Let $z^d+\sum_{k<d}c_kz^k$ be the characteristic polynomial of $U$.
+Its roots have modulus one, so $|c_k|\le\binom dk$ by expansion.
+By Cayley--Hamilton, $A_k=E^{1/2}U^k\sigma^{1/2}$ satisfies
+$A_d=-\sum_{k<d}c_k A_k$. The Hilbert--Schmidt norm of $A_k$ is
+$\sqrt{f_k}$. The triangle inequality and binomial theorem give
+\eqref{eq:delay}.
+
+For sharpness, take $U$ diagonal with distinct eigenvalues $\lambda_j$
+on the unit circle near one. The nonsingular Vandermonde system
+$\sum_j a_j\lambda_j^k=(-1)^{d-1-k}$ for $0\le k<d$ has solution
+\[
+ a_j=(-1)^{d-1}\prod_{m\ne j}
+       \frac{-1-\lambda_m}{\lambda_j-\lambda_m}.
+\]
+This follows by interpolating the monomial $z^k$ at $-1$. None of the
+weights vanishes. For $L=\sum_j|a_j|$ take unit vectors with coordinates
+$\psi_j=\sqrt{|a_j|/L}$ and $\phi_j=e^{-\mathrm{i}\arg a_j}\psi_j$.
+Prepare $\psi$ and test $\phi$. Then $f_k=|\sum_j a_j\lambda_j^k|^2/L^2$,
+so $f_k=1/L^2$ for $k<d$. As the distinct roots approach one,
+$c_k\to(-1)^{d-k}\binom dk$. The recurrence gives
+$L\sqrt{f_d}=|-\sum_{k<d}c_k(-1)^{d-1-k}|\to2^d-1$. This proves
+optimality as a supremum. In this limit $L\to\infty$ by the product
+formula, so all the probabilities in the construction tend to zero.
+For equality in the second bound with $f_d>0$, one would need
+$|c_{d-1}|=d$. Equality in the triangle inequality for the trace forces
+all eigenvalues to coincide, making $U$ scalar and the ratio one.
+\end{proof}
+
+The common-maximum bound gives no improvement over $f_d\le1$ once
+$\max_{k<d}f_k\ge(2^d-1)^{-2}$, already $1/225$ for $d=4$.
+The proposition assumes a time-homogeneous closed evolution. A model
+that discards an environment and introduces a fresh one at each step
+need not have such a fixed-dimensional representation. In particular,
+we did not apply the proposition to the preceding dephasing example.
+
+For a qubit, $f_2\le(\sqrt{f_0}+2\sqrt{f_1})^2\le3f_0+6f_1$.
+The second inequality has slack $2(\sqrt{f_0}-\sqrt{f_1})^2$.
+Start at angle $-\theta$ in a real plane, rotate by $2\theta$ per step
+and project onto the second coordinate. Then $f_0=f_1=\sin^2\theta$
+and $f_2=f_0(3-4f_0)^2$, approaching a ratio of nine as $\theta\to0$.
+
+\paragraph{A test and a control.}
+For a given record law let $D=f_2-3f_0-6f_1$. If $D>0$, the largest
+of the three total variation distances to any common unitary qubit
+model is at least $D/10$. Indeed, each event probability changes by
+at most its record distance, and the absolute coefficients sum to ten.
+With $N$ fixed independent trials per setting under stationary sampling,
+a calibration error at most $\delta$ per probability and
+$r=\delta+\sqrt{\log(3/\alpha)/(2N)}$, reject the qubit model if
+\[
+ \sqrt{\max(0,\widehat f_2-r)}>
+ \sqrt{\widehat f_0+r}+2\sqrt{\widehat f_1+r}.
+\]
+Three one-sided Hoeffding bounds give size at most $\alpha$ under the
+calibrated null. The simpler condition $\widehat D>10r$ also suffices.
+
+A cyclic shift of three orthogonal states, starting at the first and
+testing the third, gives $(f_0,f_1,f_2,f_3)=(0,0,1,0)$. One extra dimension therefore
+violates the qubit bound with fixed dynamics and fixed logic.
+Conversely, $d$ consecutive exact zeros in \eqref{eq:delay} force all
+subsequent sampled values to vanish, but say nothing by themselves
+about intermediate delays. For example $\sin^2(\pi t/h)$ vanishes
+at every $kh$. These are restrictions on specified models of a record.
+They cannot identify a variation of logic from delay data alone.

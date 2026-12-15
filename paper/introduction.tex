@@ -1,13 +1,41 @@
 \section{Introduction}
 
-Suppose that a particle can take one of four paths. One experiment
-measures the path and then pools the records for paths 1 and 2. A
-second experiment directly asks whether the particle is in that pair.
-A third reports the pair as one outcome and resolves the two remaining
-paths separately. After a final filter, the first two experiments can
-both give a fraction of $1/2$ for the pair while the third gives $2/3$.
-This can happen even when \emph{every} binary split agrees with the
-fine measurement. Why does the number four matter?
+Consider an interferometer with four paths and a final filter. Among
+successful trials, how often does the intermediate record put the
+particle in the first pair of paths?
+Resolving all four paths and pooling the first two labels can give
+$1/2$. Directly measuring the split $12\mid34$ can give the same
+answer. Keeping the first pair intact but resolving paths 3 and 4
+separately can raise the answer to $2/3$. All three procedures allow
+both answers to the yes--no question. Can the probability of a record
+change while the set of possible counterexamples stays fixed?
+
+\paragraph{The author's conjecture.}
+The rules by which we judge an inference to be necessary may themselves
+emerge under particular physical conditions. \emph{Spacetime itself
+is among those conditions.} Its structure and properties may vary.
+The conjecture leaves open whether the apparent universality of these
+rules reflects the stability of conditions within the domain accessible
+to observation.
+
+We use the term \emph{boundary conditions} broadly for constraints on
+what can occur. Degrees of freedom, geometry, interactions and the
+organization of information are candidates. Other conditions may be
+unknown. The conjecture neither specifies a complete list nor assumes
+that a given list uniquely determines a logic. In ordinary language
+the question concerns the necessity we associate with certain truths.
+In the mathematics we distinguish the truth of a particular assertion,
+the absence of a possible counterexample in a model, the strength of
+statistical evidence from a finite sample and the origin of the rules
+of reasoning.
+
+\paragraph{A narrower question.}
+Fix the meaning of two events $A,B$. Could the conditions of an
+experiment admit $A$ but exclude every occurrence of $A$ without $B$?
+We use \emph{effective implication} for this property of record laws. The criterion concerns
+a family of possible records. It has a precise answer even if the
+question about the origin of logic remains unresolved. All proofs below
+use ordinary mathematics. No change in a logical axiom is assumed or inferred.
 
 The distinction between an intermediate experiment and a relabelling
 of its outcomes follows from the state update for degenerate
@@ -25,24 +53,31 @@ in time. For four alternatives they distinguish singleton tests from
 pairing tests. Their conditions retain a later marginal. Here the
 success rate of the filter is initially discarded, even for the
 pairing tests. Silva et al.\ \cite{silva2014} exhibit limitations of
-projective tomography for pre- and postselected ensembles. We keep a
-single decomposition of the identity throughout and vary only its
+projective tomography for pre- and postselected ensembles. Kanjilal et al.\ \cite{kanjilal2026} study coherence in
+two families of pre- and postselection paradoxes. Our classification
+keeps a single decomposition of the identity throughout and varies only its
 partition.
 
-Theorem~\ref{thm:classification} classifies the ambiguity left by
-binary ratios, and Theorem~\ref{thm:sharp} gives its maximum size.
-We then restore the success rates and ask a different question.
-Can a model with definite paths reproduce a prescribed family of
-operations while respecting two specified equalities of transition
-kernels? The answer is an allocation problem on a finite graph
-(Theorem~\ref{thm:capacity}). The reduction to three success rates in
-Corollary~\ref{thm:seven-rates} depends on which binary tests were passed.
+\paragraph{Results and scope.}
+Sections~\ref{sec:setup}--\ref{sec:sharp} determine when binary
+probabilities leave a discrepancy and how large it can be.
+Sections~\ref{sec:simulation}--\ref{sec:inference} restore the rejected
+trials, characterize a model with definite paths and specify finite
+tests of its restrictions. Section~\ref{sec:support} returns to the
+opening example. A direct and a pooled record can differ maximally
+in the sense of Theorem~\ref{thm:sharp} while agreeing on every
+effective implication between successful labels.
+Section~\ref{sec:scale} distinguishes a change of order, a change of
+delay and a change of resolution. None of these operations varies
+the structure of spacetime in our models.
+Section~\ref{sec:verification} separates the mathematical arguments
+from the parts checked in Lean.
 
 \section{Measurements and normalized weights}\label{sec:setup}
 
 Let $\rho$ be a density operator on a finite-dimensional Hilbert space,
 $0\le F\le I$ a fixed effect, and $P_i$ mutually orthogonal projections
-summing to $I$ with labels $\Omega=\{1,\ldots,n\}$, $n\ge3$. For a
+summing to $I$ with labels $\Omega=\{1,\ldots,n\}$, $n\ge3$ after removal of null paths. For a
 nonempty block $B\subseteq\Omega$, put $P_B=\sum_{i\in B}P_i$.
 A partition $\pi$ specifies a L\"uders instrument with branch
 $\rho\mapsto P_B\rho P_B$. Define
@@ -52,7 +87,7 @@ $\rho\mapsto P_B\rho P_B$. Define
  q_\pi(B)=w(B)/Z_\pi .
 \end{equation}
 Write $w_i=w(\{i\})$, $W=\sum_iw_i$, $p_i=w_i/W$ and
-$p(B)=\sum_{i\in B}p_i$. We assume $w_i>0$ for each retained path and
+$p(B)=\sum_{i\in B}p_i$. We assume $w_i>0$ for every $i$ and
 $w(\Omega)>0$. The latter is the success probability without an
 intermediate measurement. The test for $\pi$ passes if $q_\pi(B)=p(B)$
 for every block. Its discrepancy is the total variation distance
@@ -68,7 +103,9 @@ For $v_i=F^{1/2}P_i\rho^{1/2}$ we have
 $w(B)=\|\sum_{i\in B}v_i\|^2$.
 If $Z_\pi=0$, every block sum vanishes, contradicting $w(\Omega)>0$.
 A zero-weight path would have $v_i=0$ and could be removed when
-comparing conditional distributions.
+comparing conditional distributions. Thus the path count in the
+classification is the size of the support. We impose positive
+$w(\Omega)$ so that even the one-block experiment is defined.
 Let $G_{ij}=\langle v_i,v_j\rangle/W$, $c_{ii}=0$ and
 $c_{ij}=2G_{ij}$ for $i\ne j$. Then $C=(c_{ij})$ is real symmetric,
 $G=\operatorname{diag}(p)+C/2\succeq0$, and

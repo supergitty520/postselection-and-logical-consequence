@@ -1,67 +1,146 @@
-\section{Discussion and verification}\label{sec:verification}
+\section{Verification and revision history}\label{sec:verification}
 
-The exceptional dimension follows from a constraint on two disjoint
-pairs. Each must carry half of the fine probability. The sharp constant
-uses a further ingredient, positivity of the Gram matrix. Keeping the
-numbers of rejected trials changes what can be inferred. It permits
-direct measurement of $Wc_{ij}=w_{ij}-w_i-w_j$ even when the
-conditional binary labels are insensitive to these coefficients.
 
-The simulation result concerns a fixed preparation and a particular
-family of transformations. Neither the failure of a common table nor
-a large total variation distance alone establishes a failure of every
-classical model. For example, in the uniform case the triples
-$(0,1/4,-1/4)$ and $(1/2,-1/4,-1/4)$ both give the distribution
-$(1/3,1/3,1/3)$ for $14\mid2\mid3$. Both attain $1/6$, but only the
-first admits the restricted simulation. Throughout, the inference rules
-and the probability calculus have been kept fixed.
+\subsection{What was checked in Lean}
 
-\paragraph{Scope of the formal checks.}
-Lean 4.29.1 checks the following algebraic parts over ordered fields.
-\texttt{Partition} and \texttt{BinaryToAll} handle finite partitions and
-the implication from binary to full agreement for $n\ne4$.
-\texttt{FourBounds} treats the four-path coefficient constraints,
-the six three-outcome distances and an attaining Gram matrix.
-\texttt{BornFour} checks a coordinate expansion of the four-path example.
-\texttt{HiddenModel} proves necessary subset inequalities for finite
-hidden-state sums with the stipulated response identities.
-\texttt{Schur} verifies the signed two-state transition algebra.
-\texttt{RateCriterion} reduces the four-path capacities to the rate
-tests, minimizes the blockwise absolute-difference budget over the
-15 partitions, and checks the two positive definite examples in
-Remark~\ref{rem:equal-rates}.
+The following is a map from the mathematical arguments to the
+declarations in the accompanying source. The proofs use Lean 4.29.1 and its standard library. Ordered-field statements use
+algebraic inputs. Finite sums stand for integration in the hidden-state
+calculations.
+\begin{itemize}
+\item \texttt{Partition.recover} and
+\texttt{Partition.compatible\_iff\_zero} treat single-pair merges and full
+compatibility. \texttt{BinaryToAll.binary\_iff\_all} handles $n\ne4$.
+The reduced test list is used in algebraic form inside \texttt{BinaryCore}.
+\item \texttt{FourBounds} checks the coefficient constraints, all six
+three-outcome bounds and an attaining Gram form. \texttt{BornFour}
+computes real coordinates. The spectral classification of equality,
+the nonuniform optimum and the rank-one corollary are paper proofs.
+\item \texttt{HiddenModel} and \texttt{DualCapacity.graph\_capacity\_both}
+give subset necessity from finite response hypotheses.
+\texttt{Schur.compose} proves the transition product.
+\texttt{Schur.implementation} specializes to the one-parameter
+four-path family. \texttt{DualCapacity} checks the success and failure
+budgets, admissible responses, oriented components and row sums for
+a supplied allocation, including the zero-capacity case.
+\item \texttt{RateCriterion} reduces the four-path inequalities to
+success-rate tests, checks the two positive definite examples and
+minimizes the algebraic absolute-difference budget across 15 partitions.
+The interpretation by coupling is separate.
+\item \texttt{Sequential} derives domination from finite singleton
+kernels. Given the direct and intervening fine rates for 15 signed
+probes, it proves the capacity conditions. Probe rates are inputs.
+The module also treats both composition gaps and the failed three-block identity by finite sign masks.
+\item \texttt{FifthPath} uses real Gram block weights. It checks the
+two branches of the maximum over all binary splits, the counterexample
+at $3/4$, the three-outcome formula and explicit convergence bounds.
+\item \texttt{FamilySupport} uses \texttt{SupportLogic.mass\_test},
+requires a possible premise and proves \eqref{eq:support}, support
+recovery and the two-point example. It checks restriction and Boolean
+operations, and proves Corollary~\ref{cor:bridge} given shared
+weights and positive denominators. The quotient is described on paper.
+\item \texttt{KernelGeometry} proves the trace identity in complex
+coordinates. With exhaustive duplicate-free index lists and supplied
+factors, \texttt{trace\_zero\_joint} tests the joint column span of
+all preparations. Factor existence and identification of the operator
+support remain paper arguments.
+\item \texttt{RecordGeometry.joint\_criterion} proves both tests of
+\eqref{eq:geometry} given nonnegative record laws and the two Born
+identities. For conditional labels, \texttt{conditioned\_criterion}
+uses three supplied Born identities, including success. It derives
+the tests for the normalized record law given positive success trace
+for each preparation. The module also checks Proposition~\ref{prop:matching}.
+\item \texttt{Delay} checks the two-dimensional characteristic identity,
+the scalar bounds given the norm estimate, the rotation example and
+the algebra of both interval tests, including clipping at zero.
+Square-root existence and statistical coverage are external.
+\end{itemize}
 
-The general operator reduction, the unrestricted-size flow construction,
-the probability coupling realizing the block costs, and the sampling
-bounds are mathematical arguments in this article. They are outside
-the scope of the machine-checked claims. The finite arithmetic
-checks use rational matrices, exact principal minors and a separate
-augmenting-path computation. They do not constitute experimental data.
+The remaining Hilbert-space reductions, measure-theoretic extensions,
+max-flow existence argument, full operational realization across
+sequences, statistical guarantees and the general unitary recurrence
+and its optimality are paper arguments. The audit covers 253 public
+theorem declarations in 23 modules, including 86 new declarations.
+No formal theorem asserts the physical conjecture.
+The four historical modules \texttt{ThreeBoxes}, \texttt{SupportLogic},
+\texttt{Translation} and \texttt{BornThree} account for 39 public
+declarations. The first part of \texttt{SupportLogic} is now a dependency
+of the new proofs. Its historical consequence predicate, which permits
+vacuous premises, is distinct from \texttt{FamilySupport.valid}.
 
-\paragraph{Reproduction details.}
-In the coefficient grid check, the allowed diagonals were the uniform
-one and all positive multiples of $1/10$ summing to one, with four
-entries in path order. The three coefficients ranged over multiples
-of $1/20$ in $[-1/4,1/2]$ subject to zero sum. Of 5,302 matrices passing
-all principal-minor tests, 316 passed every binary comparison.
-The capacity test excluded 525 of the 5,302. In 36 of the 525 cases
-the triangle tests alone did not detect the violation.
-These counts describe the specified grid and have no sampling
-interpretation.
+\newpage
+\subsection{Reproducibility}
 
-The verification build used the Lean standard library without
-Mathlib. A clean build treats warnings as errors, lists axiom
-dependencies for every exported theorem and runs \texttt{leanchecker}
-on the compiled modules. The dependency audit permits only
-propositional extensionality, classical choice and quotient soundness.
-Kernel replay uses the same trusted Lean kernel.
+The \href{https://github.com/supergitty520/postselection-and-logical-consequence/releases/tag/v2.0.0}{GitHub release \texttt{v2.0.0}} pairs this paper with the
+verified code. Links below open declarations at commit
+\href{https://github.com/supergitty520/postselection-and-logical-consequence/tree/8b2743d6143c2753097a9b212c953753d6d33240/lean}{\texttt{8b2743d6143c2753097a9b212c953753d6d33240}}.
+The \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/v2.0.0/PROOFS.md}{full index} lists all 253 public declarations.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim or calculation & Lean source and line number\\
+\midrule
+Binary classification, $n\ne4$ & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/BinaryToAll.lean\#L112}{\texttt{BinaryToAll.lean:112}}\\
+Four paths, bound and attainment & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/FourBounds.lean\#L179}{\texttt{FourBounds.lean:179}}, \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/FourBounds.lean\#L225}{\texttt{225}}\\
+Theorem~\ref{thm:capacity}, finite necessity & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/DualCapacity.lean\#L90}{\texttt{DualCapacity.lean:90}}\\
+Theorem~\ref{thm:seq}, finite necessity & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/Sequential.lean\#L154}{\texttt{Sequential.lean:154}}, \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/Sequential.lean\#L189}{\texttt{189}}\\
+Two projections in both orders & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/Sequential.lean\#L320}{\texttt{Sequential.lean:320}}\\
+Both formulas in \eqref{eq:fifth} & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/FifthPath.lean\#L186}{\texttt{FifthPath.lean:186}}, \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/FifthPath.lean\#L220}{\texttt{220}}\\
+Proposition~\ref{prop:support}, support and recovery & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/FamilySupport.lean\#L114}{\texttt{FamilySupport.lean:114}}, \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/FamilySupport.lean\#L122}{\texttt{122}}\\
+Proposition~\ref{prop:matching}, common labels & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/RecordGeometry.lean\#L57}{\texttt{RecordGeometry.lean:57}}\\
+Corollary~\ref{cor:bridge}, binary positivity & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/FamilySupport.lean\#L192}{\texttt{FamilySupport.lean:192}}\\
+Joint span in \eqref{eq:geometry} & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/KernelGeometry.lean\#L290}{\texttt{KernelGeometry.lean:290}}\\
+Proposition~\ref{prop:geometry}, both kernel tests & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/RecordGeometry.lean\#L71}{\texttt{RecordGeometry.lean:71}}\\
+Conditioning on success & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/RecordGeometry.lean\#L149}{\texttt{RecordGeometry.lean:149}}\\
+Two-dimensional algebra for \eqref{eq:delay} & \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/Delay.lean\#L18}{\texttt{Delay.lean:18}}, \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/Delay.lean\#L29}{\texttt{29}}, \href{https://github.com/supergitty520/postselection-and-logical-consequence/blob/8b2743d6143c2753097a9b212c953753d6d33240/lean/Delay.lean\#L36}{\texttt{36}}\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\paragraph{Research process and AI disclosure.}
-The motivating question concerns the transfer of inferences between
-observational conditions. OpenAI's ChatGPT and Codex tools, including
-multiple collaborating model instances, were used extensively to
-develop the mathematical formulation, propose and check proofs and
-counterexamples, locate literature, write and revise the text, and
-generate Lean and Python code. The code was run and the Lean
-declarations were replayed with the Lean kernel. These checks do
-not establish priority or provide independent peer review.
+From the release root run \texttt{python3 -B lean/verify.py} with Lean 4.29.1.
+It builds from scratch with warnings treated as errors, audits all public theorems
+and replays the modules using \texttt{leanchecker} with the same kernel.
+Only propositional extensionality, classical choice and quotient soundness are
+permitted. The \href{https://github.com/supergitty520/postselection-and-logical-consequence/tree/4db989854671144d86538c0b64bc3aee2a80623d/lean}{Version 1.0 sources} predate the seven added modules.
+
+{\small Run \texttt{python3 -B verification/run\_all.py} for five checks.
+See \href{https://github.com/supergitty520/postselection-and-logical-consequence/tree/8b2743d6143c2753097a9b212c953753d6d33240/verification/logs}{\texttt{verification/logs/}}. Finite examples use
+rational arithmetic and sample sizes use floating-point logarithms.
+The original grid uses uniform diagonals and positive multiples of $1/10$
+summing to one in path order. Edge coefficients range over multiples of
+$1/20$ in $[-1/4,1/2]$ with zero sum. Of 5,302 matrices passing the
+principal-minor tests, 316 pass every binary comparison. The capacity test
+excludes 525, of which 36 pass the triangle tests. Additional checks cover
+15 binary splits at each $\eta=k/100$ for $1\le k\le99$, a nonuniform
+filter, path ranks $(2,1,3)$, the single-step model, all 96 contrasts and
+delay examples. We check 14,400 event pairs, 28,800 pullbacks, 48 state--effect
+pairs, 24 three-path tests and conditioning for 1,113 preparation pairs.
+These checks provide no experimental data.\par}
+
+\subsection{From Version 1.0 to Version 2.0}
+
+Version 2.0 builds on \href{https://doi.org/10.5281/zenodo.25238993}{Version 1.0},
+which asked when agreement on all binary tests extends to every
+partition. The four-path exception led us to ask which inferences
+about successful trials survive a change in the probabilities
+(Section~\ref{sec:support}). The original preprint is preserved
+unchanged under its own DOI so readers can trace the development of the argument.
+
+For $\eta>1/2$, the first expression in \eqref{eq:fifth}
+corrects its counterpart in Version 1.0. The limit and sharp four-path bound are
+unchanged. Theorem~\ref{thm:capacity} extends the uniform-filter
+result to a criterion involving both success and failure.
+Theorem~\ref{thm:seq} reduces the required kernel identities under
+four singleton tests. We add two composition tests in a single counterexample, a scan of 96
+signed contrasts and controls for order, dephasing and timing
+resolution. Proposition~\ref{prop:delay} bounds the next counterevent
+probability. Section~\ref{sec:benchmark} concerns model exclusion alone.
+
+\paragraph{Research process.}
+The author proposed the conjecture and its interpretation.
+OpenAI ChatGPT and Codex assisted extensively with the mathematics,
+literature searches, writing, code and verification. Google Antigravity
+with Gemini contributed to the sequential argument, the projection
+example, statistical tests and critical review. Automated checks do
+not establish priority or constitute independent peer review.

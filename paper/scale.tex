@@ -1,0 +1,221 @@
+\section{Order, elapsed time and resolution}\label{sec:scale}
+
+\subsection{What survives in a record?}
+
+Let $\mathcal E$ be a collection of experiments with specified records.
+Write $M_1\sim_{\mathcal E} M_2$ if the two models assign the same
+probability law to each such record. The equivalence classes are the
+distinctions that remain when the observer retains these laws.
+Enlarging $\mathcal E$ refines the classes. For the conditional binary
+records all states in \eqref{eq:four-family} lie in one class, yet the
+success rate of $12\mid34$ distinguishes every $t$. In the preceding
+classical example a composition distinguishes models that agreed on
+the individual procedures. Operational descriptions of quantum processes
+likewise specify which sequences of interventions are available
+\cite{pollock2018}.
+
+Suppose a fair bit $O$ selects $AB$ or $BA$ at a fixed delay $\tau$.
+Preparations, instruments, their randomization and the readout
+are fixed independently of $O$. Use a
+finite common outcome alphabet $R$ with the order label removed. Retain failed
+attempts, and match outcome labels by instrument rather than by time
+slot. Write $P_\tau,Q_\tau$ for the two laws. Shannon's entropy
+\cite{shannon1948}, in bits, gives
+\[
+ I_\tau(O;R)=H((P_\tau+Q_\tau)/2)
+       -\tfrac12 H(P_\tau)-\tfrac12 H(Q_\tau).
+\]
+This follows by conditioning on $O$. For a finite alphabet it vanishes
+exactly when the laws agree, by strict concavity of entropy.
+The best probability of guessing the order from one record is
+$\frac12\sum_r\max(P_\tau(r),Q_\tau(r))
+=(1+d_{\rm TV}(P_\tau,Q_\tau))/2$, by choosing the more likely order
+for each record. Pooling record labels cannot improve this probability,
+since any decision based on pooled labels was available beforehand.
+
+\begin{proposition}[Order in the present operation family]\label{prop:order}
+With no intervening dynamics, for two fixed, nonadaptive instruments
+from Section~\ref{sec:simulation}, the matched pair of branch labels
+and terminal bit have $I_\tau(O;R)=0$.
+\end{proposition}
+\begin{proof}
+For any pair of branches the two output states have the same
+multiplier $L\odot L'=L'\odot L$. The two branch masses and both
+joint terminal weights therefore agree between orders.
+\end{proof}
+
+The discrepancy between $1/8$ and $1/16$ in Section~\ref{sec:sequences} compares two models in the same
+experiment. The models are statistically distinguishable at fixed order.
+Within each model the joint success bit carries no order information.
+For a control outside this commuting family, prepare $|0\rangle$,
+project successively onto $|0\rangle$ and
+$|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$, and retain just the bit
+that both projections succeeded. The probabilities are $1/2$ and $1/4$
+in the two orders. The optimal guess succeeds with probability $5/8$.
+Here $I_\tau>0$ with fixed Born probabilities and
+ordinary logic. An order-sensitive record alone cannot establish a
+change of logic or a thermodynamic arrow of time.
+
+\paragraph{Two controls on the same four paths.}
+Before the intermediate measurement, let a dephasing channel attenuate
+each off-diagonal entry of $\rho_1$ in \eqref{eq:four-family} by
+$e^{-\gamma\tau}$, $\gamma>0$. The channel is a mixture of the identity
+and full dephasing. Its output is exactly $\rho_t$ with
+$t=e^{-\gamma\tau}$. All seven binary ratios stay constant, but the
+restricted simulation becomes possible at $\tau=(\log 2)/\gamma$.
+Here elapsed time changes a feasibility verdict by changing the input
+state. The theorem is applied separately at each delay.
+
+For an order control, instead prepare path 1 and insert a fixed rotation
+through angle $\theta$ in the $1,2$ plane \emph{between} the singleton
+tests for 1 and 2. The probability that both tests answer yes is
+$\sin^2\theta$ in the order $1,2$ and zero in the reverse order.
+This is the branch probability summed over both final filter outcomes.
+Under the uniform final projection the corresponding joint success
+weights are $\sin^2\theta/4$ and zero. The intervening rotation violates
+a hypothesis of Proposition~\ref{prop:order}, so the order can now be
+informative under unchanged rules. Even a classical two-state process
+that jumps between paths 1 and 2 with probability $\sin^2\theta$ and
+then accepts with probability $1/4$ reproduces these two frequencies.
+This control isolates the effect of intervening dynamics.
+
+\subsection{A comparison with a specified model class}\label{sec:benchmark}
+
+Write $\tau$ for a resolution parameter here. In the delay examples it
+denotes elapsed time instead. A comparison requires a common record
+alphabet, or explicit maps to one as in Proposition~\ref{prop:matching}.
+Use $A\Rightarrow_\tau B$ in the sense of \eqref{eq:effective}.
+A change of detector, preparation or record definition can change
+this relation without changing any rule of logic.
+
+The following comparison tests restrictions on a physical model.
+The class of explanations has to be fixed independently. Leaving it
+free would let an investigator obtain a separation simply by omitting
+a relevant degree of freedom.
+
+Fix a nonempty preparation set $X$, two disjoint nonempty
+scale intervals $J_0,J_1$, a tolerance $0\le\varepsilon<1$ and a nonempty class
+$\mathcal C$ of common models before observing the test data.
+Write $P_{x,\tau}$ for the full record law and
+$f_x(\tau)=P_{x,\tau}(A\cap B^c)$. Put
+$q^Q_x(\tau)=Q_{x,\tau}(A\cap B^c)$. One target would require
+\[
+ \begin{gathered}
+ \forall\tau\in J_0\ \forall x\in X,\quad f_x(\tau)=0,\qquad
+ \forall\tau\in J_1\ \exists x\in X,\quad f_x(\tau)>0,\\
+ \inf_{Q\in\mathcal C}\ \sup_{\substack{x\in X\\ \tau\in J_0\cup J_1}}
+ \left|f_x(\tau)-q^Q_x(\tau)\right|>\varepsilon .
+ \end{gathered}
+\]
+The separation is on the specified counterevent. A mismatch elsewhere
+in the record would be insufficient. The premise must be nonvacuous
+at every scale. The class must
+include dynamics, memory and instrument variations consistent with
+independent calibration. An artificially small class can produce a
+spurious separation. Without restrictions one may put each scale on a separate
+component of a disjoint union, retain the scale as a classical label
+and condition on it. This represents arbitrary scale-indexed
+probabilities in a single Boolean event space. The comparison has
+empirical content only relative to the constraints connecting scales.
+Even exact separation could reflect a missing physical process.
+
+\paragraph{What a finite experiment could refute.}
+Choose nonempty finite samples of preparation labels and of resolutions in each range in advance. Fix
+$0\le a<b\le1$ and $a<p_*\le1$. Require, on this grid, that
+$\max_x P_{x,\tau}(A)\ge p_*$ at each resolution, and that
+$g(\tau)=\max_x f_x(\tau)$ be at most $a$ on the first range and at
+least $b$ on the second. Require the same separation from $\mathcal C$
+on the grid. This is a distinct, approximate hypothesis for one protocol.
+If all event probabilities are estimated within $r$, all these maxima
+and the distance to the model class are estimated within $r$, by the
+triangle inequality in the supremum norm. For $m$ preparation--resolution
+pairs and $N$ independent identical trials within each pair,
+$r=\sqrt{\log(4m/\alpha)/(2N)}$ suffices simultaneously for the two
+events per pair by Hoeffding's inequality. A confidence interval wholly
+on the wrong side of any required bound rules out this particular
+hypothesis at level $\alpha$. Intervals touching a boundary can remain
+inconclusive. This test presumes a fixed model class and exact calibration,
+or separately bounded calibration errors added to $r$.
+
+\paragraph{A mathematical obstruction.}
+For example, let the same preparation labels $x$ be admitted on a
+connected open interval $J$ of delays, with each counterevent probability
+$f_x(\tau)=P_x(A\cap B^c\mid\tau)$ real analytic on $J$.
+If $A\Rightarrow_\tau B$ holds throughout an open subinterval, then
+it holds on $J$ wherever the premise is nonvacuous. Indeed each $f_x$
+vanishes on the subinterval and hence identically by analytic
+continuation. Fixed finite-dimensional instruments separated by an
+evolution $\exp(\tau\mathcal L)$ with constant generator have this
+property by the matrix exponential series. A zero at one delay does
+not suffice. A threshold crossing in a noisy probability does not
+establish an interval of exact zeros. Even a genuine zero interval could arise from a
+fixed nonanalytic response, such as a detector with a strict dead time.
+
+\paragraph{A finite test of a specified null.}
+Choose two delays $s,t$, one preparation, fixed event meanings and
+independent calibration bounds before sampling. Suppose the reference
+law obeys $|f(t)-f(s)|\le L|t-s|$ and each measured probability departs
+from its reference value by at most $\delta$. Use $N$ independent
+identically distributed attempts per delay. At level $\alpha$, the test
+\[
+ |\widehat f(t)-\widehat f(s)|>
+ L|t-s|+2\delta+2\sqrt{\log(4/\alpha)/(2N)}
+\]
+rejects this bounded-drift family by two two-sided Hoeffding bounds and
+a union bound. If the samples at the two delays are also independent,
+the last term can be reduced to $\sqrt{\log(2/\alpha)/N}$ by applying
+the two-sided bound to the signed sum of all $2N$ observations, each
+with range length $1/N$. Conversely, the absolute empirical difference
+plus the two error allowances bounds the reference contrast from above
+at the same confidence level.
+It can exclude a prespecified minimum contrast for this protocol.
+Here $L,\delta$ are treated as deterministic calibration bounds.
+If their joint failure probability is at most $\beta$, the combined
+false rejection bound is $\alpha+\beta$.
+Even zero observed counterevents in $N$ trials give only a one-sided
+upper limit $1-\alpha^{1/N}$ at a single setting, since the probability
+of that observation is $(1-f)^N$. The two-delay test cannot establish
+an interval of exact zeros.
+Miscalibration or missing dynamics could cause rejection.
+No scale scan was conducted here.
+
+\input{delays}
+
+\subsection{What has been established?}
+
+In the four-path family the conditional probabilities change when an
+intermediate measurement changes. Under the stated hypotheses, the
+possible successful labels still coincide with the pooled reference.
+With dephasing, the classical simulation becomes feasible at a definite
+delay, even as the set of possible joint records for each partition
+stays fixed. In a separate sign experiment an implication holds only at
+zero delay. These are distinct effects, all calculated with
+the same rules.
+
+One can read these results in both directions. If an implication
+changes on a fixed alphabet, some label must have entered or left
+the support. If a particular implication changes while its premise
+remains possible, the change must occur in its counterevent.
+For fixed effects, \eqref{eq:geometry} then locates the change in
+the position of the preparation span relative to a particular kernel.
+A change in the dimension of that span is neither required nor, on its
+own, sufficient. For example, with $E=|1\rangle\langle1|$, enlarging
+$\operatorname{span}\{|1\rangle\}$ to the entire qubit space keeps
+success possible, whereas rotating the ray to $|0\rangle$ forbids it.
+
+The comparison in Section~\ref{sec:benchmark} asks for more than
+an isolated zero. The class of common explanations must be specified independently and the
+same counterevent must be followed across a range of resolutions.
+Meeting those requirements could exclude the stipulated class.
+It would neither establish nor refute the conjecture about emergence.
+No measurements of this kind are reported here.
+
+\paragraph{The open question.}
+Elapsed time and the precision of a clock can both be varied within
+one fixed spacetime. The conjecture in the introduction allows the
+structure of spacetime itself to be among the conditions on which the
+validity of logical rules might depend. We have no criterion here
+that would identify such a dependence, still less one that would
+establish emergence. The conjecture remains a proposal for discussion.
+The proofs concern the consequences of specified conditions within a
+fixed logic.

@@ -37,13 +37,13 @@ a fraction of \emph{all attempts} in its setting. Define
  G_S^{\rm obs}=\sum_{i<j,\ i,j\in S}|w_{ij}-w_i-w_j|
                  -\sum_{i\in S} w_i.
 \]
-Theorem~\ref{thm:capacity} is equivalent to $G_S^{\rm obs}\le0$
+With the uniform filter, Theorem~\ref{thm:capacity} is equivalent to $G_S^{\rm obs}\le0$
 for all $S$. This procedure makes no binary agreement assumption.
 It tests feasibility in the specified measurement model, whereas testing
 binary agreement itself also requires the singleton splits.
 
 Take at least $N$ independent, identically distributed trials in each
-setting. Let $\epsilon=\sqrt{\log(20/\alpha)/(2N)}$ for $0<\alpha<1$.
+setting, with sample sizes fixed in advance. Let $\epsilon=\sqrt{\log(20/\alpha)/(2N)}$ for $0<\alpha<1$.
 A union bound over the ten two-sided frequency errors ensures that,
 simultaneously for all subsets of size $k$ and all $k$, with probability
 at least $1-\alpha$,
@@ -60,6 +60,70 @@ sampling fluctuations only. Deviations in state preparation, detector
 efficiency or the implementation of the instrument require additional
 controls.
 
+\paragraph{Power at a specified alternative.}
+For this uniform filter, positivity makes all single-path and two-path
+constraints automatic. Only the four triples and the whole set can
+fail. In the second state of Remark~\ref{rem:equal-rates},
+$G^{\rm obs}_{234}=\Delta=0.015$. We compare tests with false rejection
+at most $0.05$ under the null and miss probability at most $0.05$ at
+this state. For \eqref{eq:finite}, a half-width $12\epsilon<\Delta$
+alone gives no such power guarantee. Taking $12\epsilon<\Delta/2$
+suffices, since on the simultaneous coverage event the lower limit
+is at least $\Delta-24\epsilon>0$.
+
+\paragraph{Scanning signed contrasts.}
+Write $G_S^{\rm obs}=\max_s T_{S,s}$, where
+$T_{S,s}=\sum_{i<j\in S}s_{ij}g_{ij}-\sum_{i\in S}w_i$ and the signs
+on the internal edges are independent choices from $\{-1,1\}$.
+There are $4\cdot 8+64=96$ contrasts. Hereafter assume all trials
+mutually independent and $N$ per setting unless specified otherwise.
+For each contrast let $R$ be the sum over settings of the squared
+ranges of its single-trial scores. On the fine setting a successful
+label $i\in S$ has score $-1-\sum_{j\in S\setminus\{i\}}s_{ij}$,
+using symmetric signs. The other scores are zero. In a pairing setting
+the score is the edge sign for a successful internal pair and zero
+otherwise. Failures always score zero. The fine range is at most three
+for a triple and four for the whole set, since two vertex scores share
+an edge. Each pairing range is at most one and two respectively.
+Thus $R\le12$ for triples and $R\le28$ for the full set.
+
+Reject if any $\widehat T_{S,s}>\sqrt{R\log(96/\alpha)/(2N)}$, using
+each contrast's own $R$. A one-sided Hoeffding bound and a union bound
+give size at most $\alpha$. For any one true contrast of value $\Delta>0$,
+the probability of missing it is at most $\beta$ if
+\[
+ N\ge\frac{R}{2\Delta^2}
+ \left(\sqrt{\log(96/\alpha)}+\sqrt{\log(1/\beta)}\right)^2 .
+\]
+This uses the lower tail of that contrast alone.
+
+For $S=\{2,3,4\}$ the relevant contrast has $R=7$ and is
+\[
+ T=-g_{23}-g_{24}+g_{34}-w_2-w_3-w_4
+ =-w_{23}-w_{24}+w_{34}+w_2-w_3-w_4 .
+\]
+If selected in advance, a threshold of $\Delta/2$ suffices with
+$N\ge 2R\log(20)/\Delta^2$. The score ranges in the fine and three
+pairing settings are $2,1,1,1$. Allocating $2N,N,N,N$ replaces
+$R=7$ by $4/2+3=5$ in the tail exponent. The table gives sufficient
+counts at the stated alternative.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test & Fine & Each pairing & Total attempts\\
+\midrule
+Simultaneous frequency bounds & 7,669,075 & 7,669,075 & 30,676,300\\
+Scan of 96 contrasts & 312,259 & 312,259 & 1,249,036\\
+Prespecified $T$ & 186,402 & 186,402 & 745,608\\
+Prespecified $T$, unequal allocation & 266,288 & 133,144 & 665,720\\
+\bottomrule
+\end{tabular}
+\end{center}
+These sufficient counts are conservative. A directed test can miss
+violations in other directions. With a general filter the success-only
+inequalities remain necessary. Sufficiency requires the capacities
+in \eqref{eq:capacity} and access to $m_i$.
+
 \subsection{Two boundaries of the classification}
 
 \paragraph{A weak fifth path.}
@@ -71,13 +135,30 @@ interferences on its two sides are then equal to a common value $h$,
 and its discrepancy is $\eta |h|/(1+2h)$. Substitution in
 \eqref{eq:block} gives
 \begin{equation}\label{eq:fifth}
- \max_{|\pi|=2}d_\pi=\frac{\eta(1-\eta)}{2(1+\eta)},\qquad
+ \max_{|\pi|=2}d_\pi=\frac{\eta(1-\eta)}{2\min\{1+\eta,\,2-\eta\}},\qquad
  d_{12\mid3\mid45}=\frac{1-\eta^2}{2(3-\eta)}.
 \end{equation}
-For the first equality compare $h=(1-\eta)/2$ and $h=-(1-\eta)/4$.
-For the second, only the first block has nonzero interference.
-Thus a sequence of five-path systems can have binary errors tending
-to zero while retaining a three-outcome discrepancy tending to $1/6$.
+Choose the side omitting path 5. Of the fifteen choices, nine have
+size one, three or four and give zero. Two pairs give $h=(1-\eta)/2$
+and four give $h=-(1-\eta)/4$. The respective distances have
+denominators $2(2-\eta)$ and $2(1+\eta)$ with common numerator
+$\eta(1-\eta)$. The maximizing branch switches at $\eta=1/2$.
+At $\eta=3/4$ the splits $12\mid345$ and $13\mid245$ give $3/40$ and
+$3/56$. Version 1.0 used only the second branch.
+For the three-outcome formula only the first block has nonzero
+interference, so its increase equals the total variation distance.
+In fact $\max_{|\pi|=2}d_\pi\leq\eta/2$ and
+$|d_{12\mid3\mid45}-1/6|\leq\eta/6$ by \eqref{eq:fifth}.
+As the fifth path loses weight, all binary errors can tend to zero while
+a three-outcome discrepancy tends to $1/6$ (Fig.~\ref{fig:switch}).
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.94\linewidth]{branches.pdf}
+\caption{The larger of the two binary deviations changes at $\eta=1/2$.
+The three-block deviation has a nonzero limit at the left endpoint.
+Endpoint values are limits of the positive-weight family.}
+\label{fig:switch}
+\end{figure}
 
 \paragraph{A change of instrument.}
 On five paths take both preparation and filter equal to the uniform

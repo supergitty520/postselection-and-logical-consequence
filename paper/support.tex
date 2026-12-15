@@ -1,0 +1,235 @@
+\section{Which inferences survive a change of conditions?}\label{sec:support}
+
+Consider the claim that every successful trial reports a block in a
+specified collection. A counterexample is one joint record, a success
+outside the collection. Whether such a record has positive probability
+can be easier to decide than its probability. We first give the exact
+criterion and then apply it to the four-path problem.
+
+\subsection{The role of possible records}
+
+Let $R$ be a finite alphabet of jointly recorded outcomes. For each
+condition $\theta$, let $P_{x,\theta}$ be the law on $R$ for preparation
+$x$ in a nonempty family $X_\theta$. Define the set of possible records
+\[
+ S_\theta=\{r\in R:\exists x\in X_\theta,\ P_{x,\theta}(\{r\})>0\}.
+\]
+For $A,B\subseteq R$ define the following relation.
+\begin{equation}\label{eq:effective}
+ A\Rightarrow_\theta B
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+  P_{x,\theta}(A)>0 & \text{for some }x\in X_\theta,\\
+  P_{x,\theta}(A\setminus B)=0 & \text{for all }x\in X_\theta .
+ \end{cases}
+\end{equation}
+For a conditional record we admit only preparations with a positive
+conditioning probability. The first line is a convention about applicability. We decline to count
+an implication with an impossible premise. Thus this relation need
+not be reflexive on all events. On possible premises it expresses
+the absence of counterexamples, not a high degree of confidence.
+
+\begin{proposition}[Support criterion]\label{prop:support}
+For every pair of events,
+\begin{equation}\label{eq:support}
+ A\Rightarrow_\theta B
+ \quad\Longleftrightarrow\quad
+ \varnothing\ne A\cap S_\theta\subseteq B .
+\end{equation}
+With all subsets of $R$ available as events, two conditions give
+the same effective implications if and only if their sets of
+possible records coincide.
+\end{proposition}
+\begin{proof}
+The probability of an event is a finite sum of nonnegative terms.
+It vanishes for all preparations precisely when the event misses
+$S_\theta$. Apply this to $A$ and $A\setminus B$. Conversely the test
+$\{r\}\Rightarrow_\theta\{r\}$ recovers membership in $S_\theta$,
+by the applicability convention. One may instead test
+$R\Rightarrow_\theta R\setminus\{r\}$, which detects absence of $r$
+with a premise that is always possible.
+\end{proof}
+
+The union loses information about individual preparations. On two
+labels, two deterministic preparations, one per label, and a single
+uniform preparation give identical implication tables. A claim about
+one specified preparation requires conditioning the question on
+that preparation.
+
+\paragraph{What the quotient retains.}
+Identify $A$ and $B$ when $A\cap S_\theta=B\cap S_\theta$ and denote
+the equivalence by $\sim_\theta$. Restriction to $S_\theta$ is onto
+its power set. It preserves intersection and takes complements to
+complements relative to $S_\theta$. Thus
+\[
+ \mathcal P(R)/{\sim_\theta}\ \cong\ \mathcal P(S_\theta)
+\]
+as Boolean algebras. The nonempty-premise convention is imposed
+separately. More precisely, $A\Rightarrow_\theta B$ means
+$[A]\le[B]$ \emph{and} $[A]\ne0$. This distinction matters even
+on two labels. Take $R=\{r_1,r_2\}$, $S_\theta=B=\{r_1\}$ and
+$A=R$. Then $A\Rightarrow_\theta B$. Strengthening $A$ to
+$\{r_2\}$ makes the premise impossible. The contrapositive
+$B^c\Rightarrow_\theta A^c$ is inapplicable for the same reason.
+Even $\{r_2\}\Rightarrow_\theta\{r_2\}$ fails our test. These
+failures arise entirely from the restriction on premises. The Boolean
+order retains reflexivity, premise strengthening and contraposition.
+It concerns a single joint record space. The lattice of quantum
+propositions \cite{birkhoff1936} and the problem of consistent
+assignments across different measurement contexts
+\cite{abramsky2011,hardy2012} address different questions.
+
+\paragraph{What entropy measures.}
+The distributions $(1/2,1/2,0)$ and $(9/10,1/10,0)$ have different
+Shannon entropies \cite{shannon1948} and the same support. Permuting
+the last two entries of the first distribution preserves entropy
+and changes the support on fixed labels. Entropy quantifies
+uncertainty here. The author's conjecture does not assign it the
+role of determining logical validity.
+
+\subsection{Which events are being compared?}
+
+\begin{proposition}[Common record labels]\label{prop:matching}
+Let two experiments have supports $S\subseteq R$ and $T\subseteq R'$.
+Fix deterministic maps $u:R\to Y$ and $v:R'\to Y$ to a common finite alphabet.
+The two experiments agree on the pullbacks of \emph{all} implications
+between events in $Y$ if and only if $u(S)=v(T)$.
+\end{proposition}
+\begin{proof}
+The events $u^{-1}(A)$ and $u^{-1}(A\setminus B)$ meet $S$ precisely
+when $A$ and $A\setminus B$ meet $u(S)$, respectively. Apply
+Proposition~\ref{prop:support} twice and use its converse on $Y$.
+\end{proof}
+
+Thus pooling the records of one experiment preserves the status of
+each implication expressible in the pooled language. It can remove
+the ability to formulate a question about the fine labels. A new
+measurement with those same pooled labels needs its own check.
+A stochastic readout can create a label that was previously impossible.
+For a specified channel $K(y\mid r)$ the output support is
+$\{y:\exists r\in S,\ K(y\mid r)>0\}$ by nonnegativity.
+The deterministic inverse-image claim does not apply to that channel.
+
+\begin{corollary}[A positivity test for successful labels]\label{cor:bridge}
+Under Section~\ref{sec:setup}, fix a partition $\pi$ with at least
+two blocks. The direct law $q_\pi$ and the pooled fine law have the
+same effective implications on successful block labels if and only if
+\[
+ q_{\{B,B^c\}}(B)>0\quad\text{for each }B\in\pi .
+\]
+In particular, agreement on all binary tests suffices for every partition.
+\end{corollary}
+\begin{proof}
+The pooled law has full support since $p(B)>0$ for each block. Its
+implications are exactly inclusions with nonempty premises. By
+Proposition~\ref{prop:support}, agreement therefore means full
+support for $q_\pi$. The numerator $w(B)$ is shared by both direct
+measurements of $B$, and both denominators are positive. Thus
+$q_\pi(B)>0$ if and only if the binary probability is positive.
+The one-block comparison is automatic.
+\end{proof}
+
+For example the strict bound
+$|q_{\{B,B^c\}}(B)-p(B)|<p(B)$ suffices. Exact binary agreement is
+stronger than necessary. The conclusion here concerns only the
+presence of labels, so it does not constrain their positive weights.
+
+\paragraph{A three-path check of the criterion.}
+Prepare $(1,1,-1)^{\mathsf T}/\sqrt3$ and filter on the uniform
+unit vector. Each fine label has conditional mass $1/3$.
+For $12\mid3$ the pair has probability $4/5$ instead of the pooled
+$2/3$, but the two implication tables agree. For $13\mid2$ the
+pair amplitudes cancel. Its direct probability is zero, the error
+equals $2/3$ and successful trials now imply label 2. Thus equality
+in the error bound cannot be allowed in general.
+
+\paragraph{The four-path exception revisited.}
+At the pure endpoint of \eqref{eq:four-family}, on $12\mid3\mid4$
+the pooled and direct laws are
+\[
+ (1/2,1/4,1/4)\qquad\text{and}\qquad(2/3,1/6,1/6).
+\]
+They attain the sharp discrepancy of Theorem~\ref{thm:sharp}
+(Fig.~\ref{fig:support}a). Yet every
+implication in this common language agrees. The four-path exception
+concerns the weights of records that are already possible. This argument
+uses successful labels alone. A failure bit or an added intervention
+enlarges the question.
+
+The common numerator assumption is essential. In this same example,
+leave every binary instrument unchanged. Only in $12\mid3\mid4$,
+apply a sign change to path 2 within the first branch after projection.
+The two amplitudes there now cancel. The other two branches are
+unchanged, so the direct law becomes $(0,1/2,1/2)$. All binary tests
+still pass. This modified instrument lies outside Section~\ref{sec:setup}.
+
+\subsection{A geometric criterion for an excluded counterexample}
+
+In finite dimension, for a fixed quantum measurement write $E_C$ for the effect of event $C$,
+the sum of its outcome effects \cite[Chap.~2]{watrous2018}. For a
+sequence use the effect of the entire recorded event on the input
+state. All effects in the following calculation are fixed across
+preparations at a given condition. Write
+$K_\theta=\operatorname{span}_{x\in X_\theta}\operatorname{supp}
+(\rho_{x,\theta})$, taking the support of a positive operator to be
+its range in finite dimension.
+
+\begin{proposition}[Subspace criterion]\label{prop:geometry}
+For joint record events measured by the same instrument at $\theta$,
+\begin{equation}\label{eq:geometry}
+ A\Rightarrow_\theta B
+ \quad\Longleftrightarrow\quad
+ K_\theta\not\subseteq\ker E_{A,\theta}
+ \quad\text{and}\quad
+ K_\theta\subseteq\ker E_{A\setminus B,\theta}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Suppress the condition index. Factor $\rho=XX^\dagger$ and
+$E=Y^\dagger Y$, for instance by positive square roots. Cyclicity gives
+\[
+ \operatorname{Tr}(\rho E)
+ =\operatorname{Tr}((YX)^\dagger YX)
+ =\sum_{j,k}|(YX)_{kj}|^2 .
+\]
+This vanishes precisely when $YX=0$. Since $\ker Y=\ker E$
+and $\operatorname{ran}X=\operatorname{supp}\rho$, this is equivalent to
+$\operatorname{supp}\rho\subseteq\ker E$. For the range identity use
+$\ker XX^\dagger=\ker X^\dagger$ and take orthogonal complements.
+An effect vanishes on all the preparation supports exactly when it
+vanishes on their span. Apply this once to the premise and once to
+the counterexample in \eqref{eq:effective}.
+\end{proof}
+
+\paragraph{Conditioning on success.}
+The proposition uses joint probabilities. If labels are reported
+conditional on success $H$, fix the preparation family so that
+$\operatorname{Tr}(\rho_{x,\theta}E_{H,\theta})>0$ for \emph{every}
+admitted $x$. Apply the two kernel tests to the joint events
+$A\cap H$ and $(A\setminus B)\cap H$. Division by each positive
+success probability preserves positivity and zeros. A preparation
+with zero success has no conditional law. For example, the supports
+of $|0\rangle$ and $|1\rangle$ span the whole qubit space. With
+$E_H=|1\rangle\langle1|$ the span escapes the kernel, but the first
+preparation never succeeds. Removing it at one setting would change
+the family being compared.
+
+For example, take the premise to be a trial and the conclusion to be
+failure of a filter with success effect $|1\rangle\langle1|$.
+Preparation in $|0\rangle$ makes failure certain. Preparation in
+$(|0\rangle+|1\rangle)/\sqrt2$ gives a counterexample with probability
+$1/2$. Both state supports have dimension one. Their positions relative
+to the same kernel differ (Fig.~\ref{fig:support}b). The geometry here
+is that of quantum state space. There is no assumption identifying
+it with spacetime geometry.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.99\linewidth]{support.pdf}
+\caption{Two senses of support. (a) Both laws on successful labels
+in $12\mid3\mid4$ have three possible outcomes. (b) Each arrow
+represents a unit vector spanning a one-dimensional state support.
+Only the horizontal ray lies in the kernel of the success effect
+$E=|1\rangle\langle1|$.}
+\label{fig:support}
+\end{figure}
