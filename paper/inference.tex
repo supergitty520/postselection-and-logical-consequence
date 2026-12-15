@@ -1,0 +1,94 @@
+\section{What to record in a finite experiment}\label{sec:inference}
+
+\subsection{A rate witness without exact agreement}
+
+For the four-path experiment of Section~\ref{sec:rates}, retain the
+success counts and the number of attempts in each setting. Put
+$g_{ij}=w_{ij}-w_i-w_j$. The full-set capacity inequality gives
+\begin{equation}\label{eq:witness}
+ V=Z_1-Z_2-Z_3
+  =g_{12}+g_{34}-g_{13}-g_{24}-g_{14}-g_{23}-\sum_i w_i
+  \leq 0 .
+\end{equation}
+This direction requires no agreement of binary ratios. A violation
+rules out the specified simulation, subject to the assumptions of
+Section~\ref{sec:simulation}. To infer feasibility from nonviolation one
+needs the extra information in Section~\ref{sec:rates}.
+
+For a preselected ordering and $N$ independent attempts per setting,
+with all trials mutually independent and each setting stationary,
+Hoeffding's inequality \cite{hoeffding1963} gives
+\[
+ \Pr(\widehat V-V\ge x)\le \exp(-2Nx^2/3),\qquad x>0.
+\]
+The signed sum has $3N$ summands of range length $1/N$. In the pure
+case of \eqref{eq:four-family}, $V=1/4$. Rejecting $V\le0$ at
+$\widehat V>1/8$ with $N=288$ bounds each of the two one-sided errors
+for this comparison by $e^{-3}<0.05$. The second error bound is for
+that pure example, not uniformly for all alternatives $t>1/2$.
+Searching over three orderings requires a multiplicity correction.
+
+\subsection{Four settings for the full criterion}
+
+One fine measurement supplies the four $w_i$. Three pairing measurements
+supply all six $w_{ij}$ if both successful labels are recorded, each as
+a fraction of \emph{all attempts} in its setting. Define
+\[
+ G_S^{\rm obs}=\sum_{i<j,\ i,j\in S}|w_{ij}-w_i-w_j|
+                 -\sum_{i\in S} w_i.
+\]
+Theorem~\ref{thm:capacity} is equivalent to $G_S^{\rm obs}\le0$
+for all $S$. This procedure makes no binary agreement assumption.
+It tests feasibility in the specified measurement model, whereas testing
+binary agreement itself also requires the singleton splits.
+
+Take at least $N$ independent, identically distributed trials in each
+setting. Let $\epsilon=\sqrt{\log(20/\alpha)/(2N)}$ for $0<\alpha<1$.
+A union bound over the ten two-sided frequency errors ensures that,
+simultaneously for all subsets of size $k$ and all $k$, with probability
+at least $1-\alpha$,
+\begin{equation}\label{eq:finite}
+ \left|\widehat G_S^{\rm obs}-G_S^{\rm obs}\right|
+ \leq \bigl(3\tbinom{k}{2}+k\bigr)\epsilon .
+\end{equation}
+Indeed, every edge involves three frequencies and the absolute value
+is 1-Lipschitz. Dependence between different labels within a setting is
+allowed. A positive lower confidence limit for one subset suffices for
+rejection. If the intervals straddle zero and none is strictly positive,
+the data can remain inconclusive. The bound is conservative and covers
+sampling fluctuations only. Deviations in state preparation, detector
+efficiency or the implementation of the instrument require additional
+controls.
+
+\subsection{Two boundaries of the classification}
+
+\paragraph{A weak fifth path.}
+Let $G_4$ be the uniform Gram matrix at $(u,v,w)=(1/2,-1/4,-1/4)$.
+For $0<\eta<1$ use $\rho=(1-\eta)G_4\oplus[\eta]$ and a uniform
+five-path final filter. A binary split has nonzero discrepancy only
+if it separates the first four paths into two pairs. The internal
+interferences on its two sides are then equal to a common value $h$,
+and its discrepancy is $\eta |h|/(1+2h)$. Substitution in
+\eqref{eq:block} gives
+\begin{equation}\label{eq:fifth}
+ \max_{|\pi|=2}d_\pi=\frac{\eta(1-\eta)}{2(1+\eta)},\qquad
+ d_{12\mid3\mid45}=\frac{1-\eta^2}{2(3-\eta)}.
+\end{equation}
+For the first equality compare $h=(1-\eta)/2$ and $h=-(1-\eta)/4$.
+For the second, only the first block has nonzero interference.
+Thus a sequence of five-path systems can have binary errors tending
+to zero while retaining a three-outcome discrepancy tending to $1/6$.
+
+\paragraph{A change of instrument.}
+On five paths take both preparation and filter equal to the uniform
+pure state projector. Replace the selective branch $P_B$ by a Kraus
+operator $U_BP_B$, with $U_B$ diagonal unitary. Set $s_{12}=s_{345}=2$
+and $s_B=1$ for other nonempty proper blocks. Choose phases so that
+$|\sum_{i\in B}\exp(\mathrm{i}\theta_{B,i})|^2=|B|s_B$.
+This is possible for $|B|\ge2$ by continuous interpolation from a
+regular polygon to aligned phases. For a singleton it holds automatically.
+Use the identity for the whole set. Then $w(B)=|B|s_B/25$ for proper
+blocks. Complementary multipliers agree, so every binary ratio passes.
+Yet for $12\mid3\mid45$ the first probability is $4/7$ and the total
+variation distance is $6/35>1/6$. The same reported projectors can
+therefore yield a different conclusion if the state update changes.

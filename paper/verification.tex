@@ -1,0 +1,67 @@
+\section{Discussion and verification}\label{sec:verification}
+
+The exceptional dimension follows from a constraint on two disjoint
+pairs. Each must carry half of the fine probability. The sharp constant
+uses a further ingredient, positivity of the Gram matrix. Keeping the
+numbers of rejected trials changes what can be inferred. It permits
+direct measurement of $Wc_{ij}=w_{ij}-w_i-w_j$ even when the
+conditional binary labels are insensitive to these coefficients.
+
+The simulation result concerns a fixed preparation and a particular
+family of transformations. Neither the failure of a common table nor
+a large total variation distance alone establishes a failure of every
+classical model. For example, in the uniform case the triples
+$(0,1/4,-1/4)$ and $(1/2,-1/4,-1/4)$ both give the distribution
+$(1/3,1/3,1/3)$ for $14\mid2\mid3$. Both attain $1/6$, but only the
+first admits the restricted simulation. Throughout, the inference rules
+and the probability calculus have been kept fixed.
+
+\paragraph{Scope of the formal checks.}
+Lean 4.29.1 checks the following algebraic parts over ordered fields.
+\texttt{Partition} and \texttt{BinaryToAll} handle finite partitions and
+the implication from binary to full agreement for $n\ne4$.
+\texttt{FourBounds} treats the four-path coefficient constraints,
+the six three-outcome distances and an attaining Gram matrix.
+\texttt{BornFour} checks a coordinate expansion of the four-path example.
+\texttt{HiddenModel} proves necessary subset inequalities for finite
+hidden-state sums with the stipulated response identities.
+\texttt{Schur} verifies the signed two-state transition algebra.
+\texttt{RateCriterion} reduces the four-path capacities to the rate
+tests, minimizes the blockwise absolute-difference budget over the
+15 partitions, and checks the two positive definite examples in
+Remark~\ref{rem:equal-rates}.
+
+The general operator reduction, the unrestricted-size flow construction,
+the probability coupling realizing the block costs, and the sampling
+bounds are mathematical arguments in this article. They are outside
+the scope of the machine-checked claims. The finite arithmetic
+checks use rational matrices, exact principal minors and a separate
+augmenting-path computation. They do not constitute experimental data.
+
+\paragraph{Reproduction details.}
+In the coefficient grid check, the allowed diagonals were the uniform
+one and all positive multiples of $1/10$ summing to one, with four
+entries in path order. The three coefficients ranged over multiples
+of $1/20$ in $[-1/4,1/2]$ subject to zero sum. Of 5,302 matrices passing
+all principal-minor tests, 316 passed every binary comparison.
+The capacity test excluded 525 of the 5,302. In 36 of the 525 cases
+the triangle tests alone did not detect the violation.
+These counts describe the specified grid and have no sampling
+interpretation.
+
+The verification build used the Lean standard library without
+Mathlib. A clean build treats warnings as errors, lists axiom
+dependencies for every exported theorem and runs \texttt{leanchecker}
+on the compiled modules. The dependency audit permits only
+propositional extensionality, classical choice and quotient soundness.
+Kernel replay uses the same trusted Lean kernel.
+
+\paragraph{Research process and AI disclosure.}
+The motivating question concerns the transfer of inferences between
+observational conditions. OpenAI's ChatGPT and Codex tools, including
+multiple collaborating model instances, were used extensively to
+develop the mathematical formulation, propose and check proofs and
+counterexamples, locate literature, write and revise the text, and
+generate Lean and Python code. The code was run and the Lean
+declarations were replayed with the Lean kernel. These checks do
+not establish priority or provide independent peer review.

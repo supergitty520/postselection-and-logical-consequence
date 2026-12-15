@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-MODULES = """ListBudget Rigidity FourBounds Partition BinaryCore BinaryToAll
+MODULES = """ListBudget Rigidity FourBounds RateCriterion Partition BinaryCore BinaryToAll
 ThreeBoxes SupportLogic Translation BornThree HiddenModel FourPaths Schur
 ResponseTest BornFour""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

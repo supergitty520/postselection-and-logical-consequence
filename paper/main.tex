@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=14pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,enumitem,xcolor,fancyhdr,microtype}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{18354B}
+\definecolor{teal}{HTML}{086D72}
+\definecolor{muted}{HTML}{516675}
+\hypersetup{linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Binary compatibility and the four-path exception in postselected quantum measurements},
+  pdfsubject={Quantum measurement and postselection}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\parskip}{1.6pt plus .3pt minus .3pt}
+\renewcommand{\arraystretch}{1.1}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textsc{Binary compatibility in postselected measurements}}
+\fancyhead[R]{\small\color{teal}\textsc{Preprint}}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Quantum foundations}\hfill 15 December 2026}\par
+\vspace{4pt}\hrule height 0.5pt
+\vspace{15pt}
+\noindent{\color{ink}\fontsize{17.3}{21.5}\selectfont\bfseries
+Binary compatibility and the four-path exception\\[2pt]
+in postselected quantum measurements\par}
+\vspace{9pt}
+\input{author}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+An intermediate projective measurement may resolve all paths or report only
+the block containing a path. We compare the resulting label distributions
+after a fixed final filter, normalizing separately for each measurement.
+For at least three paths of positive fine weight and a positive success
+probability without intervention, agreement of every binary experiment
+with the fine distribution forces agreement for every partition, with
+exactly one possible exception in the number of paths. On four paths we
+classify the exceptions and prove a sharp total variation bound of $1/6$,
+attained with pure pre- and postselection. For one-dimensional paths and
+a uniform final filter, we characterize a restricted classical simulation
+by inequalities on all subsets of paths. Under full binary agreement on
+four paths, these inequalities reduce to the triangle inequalities for
+three success rates. We give a counterexample to dropping the pairing
+tests and a finite-sample procedure using joint frequencies.
+\par\smallskip
+\noindent{\small\textit{Keywords.} Postselection, interference, projective measurements,
+classical simulation, formal verification.}
+\input{introduction}
+\input{classification}
+\input{operations}
+\input{inference}
+\clearpage
+\input{verification}
+\clearpage
+\input{references}
+\end{document}

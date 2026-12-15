@@ -1,0 +1,21 @@
+Lean (version 4.29.1, arm64-apple-darwin24.6.0, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)
+OK  ListBudget.lean         public theorems   5  sha256 e2fd8af7523bd22407911d243833497e0be3f3904e87b14660b43b84a5b38aa2
+OK  Rigidity.lean           public theorems   2  sha256 64e96950451b02832d604c1a5c55c61ab1abed58df7168fce22a9ca14e8b4187
+OK  FourBounds.lean         public theorems  12  sha256 4a9131b725bb86e94abfe29a0779c54d395fb14b1b823a5934f7a1f2f3c03228
+OK  RateCriterion.lean      public theorems  20  sha256 65b5d7dc3cf15b31032c3e9a5aa669713665ba12158219370a89e535b161830a
+OK  Partition.lean          public theorems  19  sha256 aa51f424f8075628cba5c7676db2ccbad8e79519090c12000c4c82d97c8c6a9a
+OK  BinaryCore.lean         public theorems   2  sha256 e703f43c10be4477377ba54b7bba845ca5dce2e4a93cf284ad10f6dfff62c737
+OK  BinaryToAll.lean        public theorems   2  sha256 d8e45b5c2e3178898a42a68f78bec48b7b905fb20315a216b84e6d096182c39b
+OK  ThreeBoxes.lean         public theorems  10  sha256 4fe39006c4fffcf12461f063878ca1b9b311a09eab2bdce21ab959fa12e44c8b
+OK  SupportLogic.lean       public theorems  15  sha256 205defe5fcc571a42cf3dbb4406277ce9452bdd97bf189eaf5ee6aba3dac4516
+OK  Translation.lean        public theorems   7  sha256 ac48e47bf5e23b006b29a22e46cbd540754edb306a9d66c0ce821a1249ad0213
+OK  BornThree.lean          public theorems   7  sha256 ba8fec5e2c0d433b39ec07724fcced7d04b6e035b6f7538cf9f94cee9d166eee
+OK  HiddenModel.lean        public theorems  23  sha256 64c10b7593d2d35a871922e4ce71a9097f633d1c1886d0fbfff6feb66a8e0f58
+OK  FourPaths.lean          public theorems  11  sha256 7d5f5032570130112d5c08cf4cab3d09b7badec898047b5f137b49a2eeb2567f
+OK  Schur.lean              public theorems  20  sha256 d7318773923dfb2fb9f3ec6dcbf1f0fe0e17bd9ee6f1bfc507b1949795331b67
+OK  ResponseTest.lean       public theorems   5  sha256 6c6fb956b5ad086ef0db3aaa4ffdf88470a7619209578cf4ffecd114564157c6
+OK  BornFour.lean           public theorems   7  sha256 701893611c484738b7fdebc7bc40124ce3268565494ad982e614cbc1a990dd68
+Axiom audit passed for 167 public theorems. 43 private lemmas compiled.
+Axioms used across all public theorems: Classical.choice, Quot.sound, propext
+leanchecker replay passed for all 16 source modules.
+PASS

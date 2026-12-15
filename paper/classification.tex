@@ -1,0 +1,197 @@
+\section{When binary tests suffice}\label{sec:classification}
+
+Merging two paths changes the normalization of every outcome, including
+those that the instrument still resolves individually. This gives a way to
+measure the interference between two paths by monitoring a third.
+
+\begin{proposition}[Single-pair merges]\label{prop:pair-tests}
+Let $\pi_{ij}$ merge $i$ and $j$ and leave every other path separate.
+Agreement with $p$ for all partitions, agreement for all $\pi_{ij}$, and
+$C=0$ are equivalent. For any $k\notin\{i,j\}$,
+\begin{equation}\label{eq:recovery}
+    c_{ij}=\frac{p_k}{q_{\pi_{ij}}(\{k\})}-1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Only the merged block contributes to the sum of the within-block
+interferences, so $Z_{\pi_{ij}}=W(1+c_{ij})$. The joint weight of
+$\{k\}$ remains $Wp_k>0$, giving \eqref{eq:recovery}. Such a $k$ exists
+for every pair since $n\ge 3$. Agreement for these partitions thus forces
+$C=0$, which in turn gives $h(B)=0$ for every block and hence agreement
+for all partitions.
+\end{proof}
+
+A binary test that merges the same two paths also merges their entire
+complement. The two changes in weight can then cancel upon normalization.
+The next theorem identifies exactly when this cancellation can persist
+across all binary tests.
+
+\begin{theorem}[Classification of binary agreement]\label{thm:classification}
+All binary tests agree with $p$ if and only if
+\begin{equation}\label{eq:binary-constraints}
+  \sum_{j\ne i}c_{ij}=0\quad\text{for every }i,
+  \qquad
+  (1-2p_i-2p_j)c_{ij}=0\quad\text{for every }i\ne j.
+\end{equation}
+It suffices to test singletons and pairs against their complements.
+If these tests pass and $C\ne0$, then $n=4$ and, after relabelling,
+\begin{equation}\label{eq:four-form}
+  p=(a,a,b,b),\qquad
+  C=\begin{pmatrix}
+    0&u&v&w\\
+    u&0&w&v\\
+    v&w&0&u\\
+    w&v&u&0
+  \end{pmatrix},
+  \qquad
+  \begin{gathered}
+    a,b>0,\quad a+b=\tfrac12,\\
+    u+v+w=0,\\
+    u=0\ \text{if }a\ne b.
+  \end{gathered}
+\end{equation}
+Here and below, $w$ without an argument denotes an edge coefficient. Conversely, every choice in \eqref{eq:four-form} with
+$G=\operatorname{diag}(p)+C/2\succeq0$ is realizable and passes all binary
+tests. Every nonzero such $C$ is detected by a three-outcome partition.
+\end{theorem}
+
+\begin{proof}
+For a nonempty proper subset $B$, clearing the positive denominator in
+the binary test gives
+\begin{equation}\label{eq:binary-balance}
+    (1-p(B))h(B)=p(B)h(B^c).
+\end{equation}
+For $B=\{i\}$, positivity of $p_i$ forces $h(\Omega\setminus\{i\})=0$.
+Summing over $i$ counts each pair $n-2$ times, so $h(\Omega)=0$.
+Subtracting the sum on each complement from $h(\Omega)$ gives the first
+condition in \eqref{eq:binary-constraints}.
+
+With zero row sums, the rows in $B$ give
+$2h(B)+\sum_{i\in B,j\in B^c}c_{ij}=0$. Summing over $B^c$ gives the
+same cross term. Thus $h(B)=h(B^c)$ for every $B$. Taking $B=\{i,j\}$
+in \eqref{eq:binary-balance} now yields the second condition in
+\eqref{eq:binary-constraints}.
+
+Suppose \eqref{eq:binary-constraints} holds and choose $c_{ij}\ne0$.
+Since $h(\{i,j\}^c)=c_{ij}$, the complement contains a pair $k,\ell$
+with $c_{k\ell}\ne0$. Each of the two disjoint pairs has mass $1/2$.
+Strict positivity leaves no room for a fifth path.
+
+On four paths the equality of complementary interferences identifies
+opposite edges, giving the matrix in \eqref{eq:four-form}. Its first row
+sums to zero, so at least two of $u,v,w$ are nonzero. Relabel so that
+$v,w\ne0$. Then $p_1+p_3=p_1+p_4=p_2+p_3=1/2$, which gives the stated
+pairing. If $a\ne b$, the pair $\{1,2\}$ has mass different from $1/2$,
+forcing $u=0$.
+
+For sufficiency, $C=0$ is immediate. In \eqref{eq:four-form}, each
+singleton and its complement have zero internal interference. In a split
+into two pairs the two interferences are equal, and if nonzero the two
+masses are both $1/2$. Thus \eqref{eq:binary-balance} holds in every case.
+Proposition~\ref{prop:pair-tests} detects any nonzero edge by merging only
+its endpoints.
+
+Finally, $G$ is a real Gram matrix in the measurement model. Conversely,
+if $G\succeq0$, its trace is one. Take the coordinate projections on
+$\mathbb C^4$, $\rho=G$ and $F=|s\rangle\langle s|$ with
+$|s\rangle=(1,1,1,1)^{\mathsf T}/2$. Direct multiplication gives
+$w(B)=(p(B)+h(B))/4$, so $W=w(\Omega)=1/4$. This realizes the prescribed
+data and guarantees positive normalization for every partition.
+\end{proof}
+
+\section{The sharp four-path bound}\label{sec:sharp}
+
+\begin{theorem}[Sharp total variation bound]\label{thm:sharp}
+If all binary tests agree with $p$, then $d_\pi\le 1/6$ for every
+partition $\pi$. Equality is possible even with a pure preparation and a
+rank-one final projection.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:classification} a discrepancy requires $n=4$ and $\pi=\{\{i,j\},\{k\},\{\ell\}\}$. Write $c=c_{ij}$.
+If $c=0$, all three weights agree with their fine-grained values.
+Otherwise $p_i+p_j=1/2$. The two singletons have probabilities
+$p_k/(1+c)$ and $p_\ell/(1+c)$, so their deviations have the same sign.
+The absolute deviation of the merged block therefore equals the total
+variation distance,
+\begin{equation}\label{eq:tv-pair}
+    q_\pi(\{i,j\})=\frac{1/2+c}{1+c},
+    \qquad d_\pi=\frac{|c|}{2(1+c)}.
+\end{equation}
+Nonnegativity of the principal minor on $i,j$ gives
+$c\le 2\sqrt{p_i p_j}\le 1/2$. For the lower bound take the vector $x$
+equal to $1$ on the pair and $-1$ on its complement. The two internal
+coefficients are both $c$ and the cross coefficients sum to $-2c$.
+Hence $0\le x^{\mathsf T}Gx=1+4c$. On $[-1/4,1/2]$ the distance in
+\eqref{eq:tv-pair} attains its maximum $1/6$ at both endpoints.
+The pure preparation in \eqref{eq:four-family} below attains it at $t=1$.
+\end{proof}
+
+\paragraph{Equality cases.}
+For uniform $p$, the all-ones vector and the three sign vectors with
+positive entries on $\{1,2\}$, $\{1,3\}$ and $\{1,4\}$ form an orthogonal
+eigenbasis of $G$. The eigenvalues are
+\[
+    \tfrac14,\qquad \tfrac14+u,\qquad \tfrac14+v,\qquad \tfrac14+w.
+\]
+The feasible set is the closed triangle cut out by $u,v,w\ge-1/4$ in
+the plane $u+v+w=0$. A three-outcome partition attains the bound for
+some choice of merged pair exactly on the boundary. All six choices
+attain it simultaneously exactly at the three vertices, the permutations
+of $(1/2,-1/4,-1/4)$.
+
+For $a\ne b$, we have $u=0$ and $w=-v$. In the orthonormal basis of
+normalized sums and differences within the two equal-mass pairs, $G$
+splits into $\operatorname{diag}(a,b)$ on the sums and
+$\left(\begin{smallmatrix}a&v\\v&b\end{smallmatrix}\right)$ on the
+differences. Thus $|v|\le\sqrt{ab}$. Choosing $c=-\sqrt{ab}$ attains the
+largest discrepancy at fixed $p$,
+\begin{equation}\label{eq:nonuniform-bound}
+    \max_{C,\pi}d_\pi=\frac{\sqrt{ab}}{2(1-\sqrt{ab})}<\frac16,
+\end{equation}
+where the maximum ranges over realizable $C$ passing the binary tests.
+
+\begin{corollary}\label{cor:rank-one}
+If $\rho$ and $F$ both have rank one and all binary tests agree with $p$,
+then $n=4$, $p$ is uniform, and every three-outcome partition attains $1/6$.
+\end{corollary}
+
+\begin{proof}
+The matrices $F^{1/2}P_i\rho^{1/2}$ are complex multiples of a single
+matrix, so their real Gram matrix has rank at most two. If $C=0$, $G$
+has rank $n\ge3$. The nonuniform case above has rank at least three.
+In the uniform case the eigenvalues show that rank two occurs only at
+the vertices.
+\end{proof}
+
+\paragraph{A family with identical binary predictions.}
+Keep the coordinate projections and the uniform final projection used
+above. With $\omega=\exp(2\pi\mathrm{i}/3)$, set
+\begin{equation}\label{eq:four-family}
+    |\psi\rangle=\tfrac12(1,1,\omega,\omega)^{\mathsf T},\qquad
+    \rho_t=(1-t)I_4/4+t|\psi\rangle\langle\psi|,\qquad 0\le t\le1.
+\end{equation}
+For $z=(1,1,\omega,\omega)$ the joint weight is
+\begin{equation}\label{eq:four-weights}
+    16w_t(B)=(1-t)|B|+t\left|\sum_{i\in B}z_i\right|^2 .
+\end{equation}
+Thus $p$ is uniform and $(u,v,w)=(t/2,-t/4,-t/4)$.
+All seven binary partitions give the same conditional probabilities
+throughout the family. For the event $E=\{1,2\}$, the three measurements
+below distinguish two ways of recovering $t$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Partition & Success probability & Fraction in $E$ among successes \\
+\midrule
+$1\mid2\mid3\mid4$ & $1/4$ & $1/2$ \\
+$12\mid34$ & $(1+t)/4$ & $1/2$ \\
+$12\mid3\mid4$ & $(2+t)/8$ & $(1+t)/(2+t)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The success rate of $12\mid34$ determines $t$ directly. If only the
+labels of successful trials are retained, resolving paths 3 and 4
+separately gives a fraction strictly increasing in $t$. At $t=1$ it is
+$2/3$, whereas the other two measurements both give $1/2$.

@@ -1,0 +1,82 @@
+\section{Introduction}
+
+Suppose that a particle can take one of four paths. One experiment
+measures the path and then pools the records for paths 1 and 2. A
+second experiment directly asks whether the particle is in that pair.
+A third reports the pair as one outcome and resolves the two remaining
+paths separately. After a final filter, the first two experiments can
+both give a fraction of $1/2$ for the pair while the third gives $2/3$.
+This can happen even when \emph{every} binary split agrees with the
+fine measurement. Why does the number four matter?
+
+The distinction between an intermediate experiment and a relabelling
+of its outcomes follows from the state update for degenerate
+measurements \cite{luders1951} and the conditioning in the
+Aharonov--Bergmann--Lebowitz rule \cite{abl1964}. Quantum measure theory
+describes the pairwise structure of interference \cite{sorkin1994}.
+In the consistent histories setting, real interference terms control
+the additivity of weights under coarse graining
+\cite[Sec.~II]{hz1998}. Our test compares ratios. A change in the
+numerator can be hidden by a matching change in the denominator.
+
+Halliwell and Mawby \cite[Sec.~V]{hall2020} study how many dichotomic
+observables are needed to constrain interference under no signalling
+in time. For four alternatives they distinguish singleton tests from
+pairing tests. Their conditions retain a later marginal. Here the
+success rate of the filter is initially discarded, even for the
+pairing tests. Silva et al.\ \cite{silva2014} exhibit limitations of
+projective tomography for pre- and postselected ensembles. We keep a
+single decomposition of the identity throughout and vary only its
+partition.
+
+Theorem~\ref{thm:classification} classifies the ambiguity left by
+binary ratios, and Theorem~\ref{thm:sharp} gives its maximum size.
+We then restore the success rates and ask a different question.
+Can a model with definite paths reproduce a prescribed family of
+operations while respecting two specified equalities of transition
+kernels? The answer is an allocation problem on a finite graph
+(Theorem~\ref{thm:capacity}). The reduction to three success rates in
+Corollary~\ref{thm:seven-rates} depends on which binary tests were passed.
+
+\section{Measurements and normalized weights}\label{sec:setup}
+
+Let $\rho$ be a density operator on a finite-dimensional Hilbert space,
+$0\le F\le I$ a fixed effect, and $P_i$ mutually orthogonal projections
+summing to $I$ with labels $\Omega=\{1,\ldots,n\}$, $n\ge3$. For a
+nonempty block $B\subseteq\Omega$, put $P_B=\sum_{i\in B}P_i$.
+A partition $\pi$ specifies a L\"uders instrument with branch
+$\rho\mapsto P_B\rho P_B$. Define
+\begin{equation}\label{eq:weights}
+ w(B)=\operatorname{Tr}(FP_B\rho P_B),\qquad
+ Z_\pi=\sum_{B\in\pi}w(B),\qquad
+ q_\pi(B)=w(B)/Z_\pi .
+\end{equation}
+Write $w_i=w(\{i\})$, $W=\sum_iw_i$, $p_i=w_i/W$ and
+$p(B)=\sum_{i\in B}p_i$. We assume $w_i>0$ for each retained path and
+$w(\Omega)>0$. The latter is the success probability without an
+intermediate measurement. The test for $\pi$ passes if $q_\pi(B)=p(B)$
+for every block. Its discrepancy is the total variation distance
+\[
+ d_\pi=\tfrac12\sum_{B\in\pi}|q_\pi(B)-p(B)|.
+\]
+A binary test is a partition $\{B,B^c\}$ with both blocks nonempty.
+The reference $p$ is fixed by the fine experiment throughout.
+
+Equip matrices with the real inner product
+$\langle A,B\rangle=\operatorname{Re}\operatorname{Tr}(A^\dagger B)$.
+For $v_i=F^{1/2}P_i\rho^{1/2}$ we have
+$w(B)=\|\sum_{i\in B}v_i\|^2$.
+If $Z_\pi=0$, every block sum vanishes, contradicting $w(\Omega)>0$.
+A zero-weight path would have $v_i=0$ and could be removed when
+comparing conditional distributions.
+Let $G_{ij}=\langle v_i,v_j\rangle/W$, $c_{ii}=0$ and
+$c_{ij}=2G_{ij}$ for $i\ne j$. Then $C=(c_{ij})$ is real symmetric,
+$G=\operatorname{diag}(p)+C/2\succeq0$, and
+\begin{equation}\label{eq:block}
+ h(B)=\sum_{\substack{i<j\\i,j\in B}}c_{ij},\qquad
+ \frac{w(B)}{W}=p(B)+h(B),\qquad
+ q_\pi(B)=\frac{p(B)+h(B)}{1+\sum_{D\in\pi}h(D)}.
+\end{equation}
+In particular, for a two-path block $c_{ij}=(w(\{i,j\})-w_i-w_j)/W$.
+The same block has the same joint weight in every partition in which
+it occurs. Its conditional probability can change.
