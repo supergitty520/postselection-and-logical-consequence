@@ -163,7 +163,7 @@ theorem total_merge (l : List V) (p : V → R) (c : V → V → R)
   rw [zero_sum _ hz]
   grind
 
-/-- Equation (5): a retained singleton gives an exact inverse formula.
+/-- Equation (3): a retained singleton gives an exact inverse formula.
 It is the value of the normalized observed probability which appears in
 the denominator on the right. -/
 theorem recover (l : List V) (p : V → R) (c : V → V → R)

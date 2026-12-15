@@ -3,7 +3,7 @@ OK  ListBudget.lean         public theorems   5  sha256 e2fd8af7523bd22407911d24
 OK  Rigidity.lean           public theorems   2  sha256 64e96950451b02832d604c1a5c55c61ab1abed58df7168fce22a9ca14e8b4187
 OK  FourBounds.lean         public theorems  12  sha256 4a9131b725bb86e94abfe29a0779c54d395fb14b1b823a5934f7a1f2f3c03228
 OK  RateCriterion.lean      public theorems  20  sha256 65b5d7dc3cf15b31032c3e9a5aa669713665ba12158219370a89e535b161830a
-OK  Partition.lean          public theorems  19  sha256 aa51f424f8075628cba5c7676db2ccbad8e79519090c12000c4c82d97c8c6a9a
+OK  Partition.lean          public theorems  19  sha256 6ba9c668749b44fa3f00b0ee692863de1b9256b5d1089ede41ff5a54e3f72a6a
 OK  BinaryCore.lean         public theorems   2  sha256 e703f43c10be4477377ba54b7bba845ca5dce2e4a93cf284ad10f6dfff62c737
 OK  BinaryToAll.lean        public theorems   2  sha256 d8e45b5c2e3178898a42a68f78bec48b7b905fb20315a216b84e6d096182c39b
 OK  ThreeBoxes.lean         public theorems  10  sha256 4fe39006c4fffcf12461f063878ca1b9b311a09eab2bdce21ab959fa12e44c8b
@@ -15,7 +15,15 @@ OK  FourPaths.lean          public theorems  11  sha256 7d5f5032570130112d5c08cf
 OK  Schur.lean              public theorems  20  sha256 d7318773923dfb2fb9f3ec6dcbf1f0fe0e17bd9ee6f1bfc507b1949795331b67
 OK  ResponseTest.lean       public theorems   5  sha256 6c6fb956b5ad086ef0db3aaa4ffdf88470a7619209578cf4ffecd114564157c6
 OK  BornFour.lean           public theorems   7  sha256 701893611c484738b7fdebc7bc40124ce3268565494ad982e614cbc1a990dd68
-Axiom audit passed for 167 public theorems. 43 private lemmas compiled.
+OK  FifthPath.lean          public theorems   9  sha256 b8e979f6db670e05a27eae0a88dff23b232b0b933ec1672fe497aa0e4f4ff34c
+OK  DualCapacity.lean       public theorems  15  sha256 ab44e5e5b5fc411ec5b5a633538668c48dc4bcd12f75420b96f5460e8e2f1317
+OK  Sequential.lean         public theorems  21  sha256 e6b9dd5d09cd90dcf39e3fe833249f9a4785fff33363964e78b5bf9c99b10426
+OK  Delay.lean              public theorems   9  sha256 8f823b5faec3111c9d5c0e6fe0cc9ca41fb2a037016a1d759b6913f2074816dc
+OK  FamilySupport.lean      public theorems  15  sha256 8f05d6e72c64554d1631d9a1925b6bc14db009df86afa4b04782394282134d91
+OK  KernelGeometry.lean     public theorems   9  sha256 ae1351f3eb5fe75c64ed33f01642d6daefc90404c18c3cada26253789ce08243
+OK  RecordGeometry.lean     public theorems   8  sha256 269b88cfc01a80ea5d85064868eae1c18ede78f0317913c50172dc4c017424cf
+Axiom audit passed for 253 public theorems. 81 private lemmas compiled.
 Axioms used across all public theorems: Classical.choice, Quot.sound, propext
-leanchecker replay passed for all 16 source modules.
+leanchecker replay passed for all 23 source modules.
+Public declarations: 39 historical, 128 earlier core, 86 new in v2.
 PASS

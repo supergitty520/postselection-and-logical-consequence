@@ -1,10 +1,15 @@
-## verification/verify_capacity.py
+== verify_four.py ==
+p = ('1/4', '1/4', '1/4', '1/4') Z = ('17/50', '41/200', '41/200') D* = 9/100 all_binary = True fits = True deficit_234 = -39/100
+p = ('7/10', '1/10', '1/10', '1/10') Z = ('17/50', '41/200', '41/200') D* = 9/100 all_binary = False fits = False deficit_234 = 3/50
+PSD = 5302 all_binary = 316 infeasible = 525 not_detected_by_triangle_alone = 36
+PASS
+== verify_capacity.py ==
 全图容量恰好饱和，子集 {1,2,3} 缺口 1/2，增广路判不可行。
 非对称有向分配 1/10 与 3/10 及两条孤立路径通过。
 四路径 101 个参数点 × 15 种分划； 1515 个非空子集检验。
 容量可行 51 点，不可行 50 点；可行边界 t=1/2。
 可行区 6120 组选择性投影与符号门组合及凸混合，所有等式精确成立。
-## verification/verify_examples.py
+== verify_examples.py ==
 t=1，六个三结果方案及总变差距离
 ((1, 2), (3,), (4,)) 2/3 1/6 1/6 1/6
 ((1, 3), (2,), (4,)) 1/3 1/3 1/3 1/6
@@ -17,8 +22,21 @@ t=1，六个三结果方案及总变差距离
 二分方程 · 3 至 7 路，共同分母不超过 16 的非降正概率向量
 检验向量数 598 按零空间维数统计 {0: 587, 1: 10, 2: 1}
 算术检查全部通过。
-## verification/verify_four.py
-p = ('1/4', '1/4', '1/4', '1/4') Z = ('17/50', '41/200', '41/200') D* = 9/100 all_binary = True fits = True deficit_234 = -39/100
-p = ('7/10', '1/10', '1/10', '1/10') Z = ('17/50', '41/200', '41/200') D* = 9/100 all_binary = False fits = False deficit_234 = 3/50
-PSD = 5302 all_binary = 316 infeasible = 525 not_detected_by_triangle_alone = 36
+== verify_revision.py ==
+Fifth path: 1485 splits, 99 three-block tests, old maximum fails at 49/99 grid points.
+General effect: feasible 27/101. 1512 signed/mixture tests, 992 boundary tests.
+Complex blocks of ranks (2,1,3): 21 density matrices, 1176 instrument checks.
+Sign group: 16 patterns, 15 branches, 30 signed probes. Both orders 1/8 vs 1/16.
+Delays: 100 rational rotations, 28 exact Vandermonde cases (d=2..8), cyclic shift (0,0,1).
+Projections: 3/32 vs 1/16 both ways, three-block 1 vs 3/4. Signed cycle: 240 probes. Rotation: 101 pairs.
+96 scores: max squared ranges (12,28), targeted 7. Totals for 5% size and 95% power at .015: 30676300,1249036,745608,665720.
 PASS
+== verify_support.py ==
+Conditioning: 1113 valid pairs x 64 event pairs, 384 with only one row defined, 303 with neither defined.
+Support: 225 preparation pairs, 14400 event pairs, 28800 pullbacks, 7 tables.
+Geometry: 6 preparations x 8 effects, including complex orthogonal rays.
+Shared numerator: all 7 binary tests pass, changing one branch removes label 12.
+Dephasing: 15 partitions at both endpoints, 101 phase-flip checks.
+Binary criterion: 24 sign/split tests, 12 full supports and 12 missing labels. Two-point premise checks passed.
+PASS
+All five checks passed.

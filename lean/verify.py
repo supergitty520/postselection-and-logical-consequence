@@ -10,7 +10,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 MODULES = """ListBudget Rigidity FourBounds RateCriterion Partition BinaryCore BinaryToAll
 ThreeBoxes SupportLogic Translation BornThree HiddenModel FourPaths Schur
-ResponseTest BornFour""".split()
+ResponseTest BornFour FifthPath DualCapacity Sequential Delay FamilySupport KernelGeometry RecordGeometry""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 VERSION = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip().split(":v")[-1]
 
@@ -39,6 +39,9 @@ def verify(build):
         raise SystemExit(f"Expected v{VERSION}, found {version}")
     print(version, flush=True)
     names = []
+    legacy = {"ThreeBoxes", "SupportLogic", "Translation", "BornThree"}
+    revision = {"FifthPath", "Sequential", "DualCapacity", "Delay", "FamilySupport", "KernelGeometry", "RecordGeometry"}
+    orig = added = 0
     private_count = 0
     for module in MODULES:
         src = ROOT / (module + ".lean")
@@ -48,6 +51,10 @@ def verify(build):
         # Public theorem declarations in this project start in column 1.
         exports = re.findall(r"^theorem ([^\s:({]+)", content, re.M)
         private_count += len(re.findall(r"^private theorem ", content, re.M))
+        if module in legacy:
+            orig += len(exports)
+        if module in revision:
+            added += len(exports)
         names.extend(module + "." + x for x in exports)
         if re.search(r"\b(sorry|admit|sorryAx|native_decide|unsafe|implemented_by)\b"
                      r"|^\s*(?:public |private )?(?:axiom|opaque)\s", content, re.M):
@@ -90,6 +97,7 @@ def verify(build):
     if replayed != set(MODULES):
         raise SystemExit("Incomplete kernel replay:\n" + replay)
     print(f"leanchecker replay passed for all {len(replayed)} source modules.")
+    print(f"Public declarations: {orig} historical, {len(names)-orig-added} earlier core, {added} new in v2.")
     print("PASS")
 
 

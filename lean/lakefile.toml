@@ -1,5 +1,5 @@
 name = "postselection"
-version = "1.0.0"
+version = "2.0.0"
 defaultTargets = ["Postselection"]
 
 [[lean_lib]]
@@ -7,5 +7,5 @@ name = "Postselection"
 roots = [
   "ListBudget", "Rigidity", "FourBounds", "RateCriterion", "Partition", "BinaryCore", "BinaryToAll",
   "ThreeBoxes", "SupportLogic", "Translation", "BornThree", "HiddenModel",
-  "FourPaths", "Schur", "ResponseTest", "BornFour"
+  "FourPaths", "Schur", "ResponseTest", "BornFour", "FifthPath", "DualCapacity", "Sequential", "Delay", "FamilySupport", "KernelGeometry", "RecordGeometry"
 ]
