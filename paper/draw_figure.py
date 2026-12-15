@@ -40,7 +40,7 @@ text(115,185,"u = 1/2","Times-Italic",11)
 text(27,9,"v = 1/2","Times-Italic",11)
 text(204,9,"w = 1/2","Times-Italic",11)
 text(123,cy+1,"t = 0","Times-Italic",11,navy,"left")
-text(109,(cy+178)/2-13,"t = 1/2","Times-Italic",10,navy,"right")
+text(109,(cy+178)/2-19,"t = 1/2","Times-Italic",9.5,navy,"right")
 text(115,49,"Feasible","Helvetica-Bold",10,teal)
 line(237,14,237,193,"#CED9DC",.55)
 x=lambda t: 300+211*t
